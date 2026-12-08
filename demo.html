@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | プロジェクター読み取り体験</title>
+<meta name="description" content="AR-XMLで機能を見つけて、模擬データから状態を取得。セットアップや実機は不要です。">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/demo.html">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/demo.html">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | プロジェクター読み取り体験">
+<meta property="og:description" content="AR-XMLで機能を見つけて、模擬データから状態を取得。セットアップや実機は不要です。">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/demo.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | プロジェクター読み取り体験">
+<meta name="twitter:description" content="AR-XMLで機能を見つけて、模擬データから状態を取得。セットアップや実機は不要です。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+<a href="./">概要</a>
+<a href="./#guides" aria-current="page">読者別ガイド</a>
+<a href="smart-home.html">技術ガイド</a>
+<a href="en/demo.html" hreflang="en" lang="en">English</a>
+</nav></div></header>
+<main id="main" tabindex="-1"><div class="wrap guide-hero"><p class="eyebrow">RELINK / READ-ONLY DEMO</p>
+<h1>プロジェクターの状態を読んでみる</h1><p class="lead">AR-XMLで機能を見つけて、模擬データから状態を取得。セットアップや実機は不要です。</p></div>
+<div class="wrap demo-wrap"><section class="demo-box" data-projector-demo>
+<h2>2つの操作の違い</h2>
+<p>実際のWeb Runtimeが、サイトに同梱されたXMLとJSONを読み取ります。Resolverや実機、個人環境には接続しません。</p>
+<div class="actions"><button type="button" class="button" data-load>1. 記述を読む</button><button type="button" class="button alt" data-read disabled>2. 状態を取得する</button></div>
+<p class="demo-message" data-message role="status">まだ読み込んでいません。</p>
+<div data-summary hidden><dl class="demo-facts"><div><dt>見つけた機能</dt><dd><code>projector-status</code></dd></div>
+<div><dt>接続方法</dt><dd><code>GET projector-status.json</code></dd></div>
+<div><dt>アプリ側が用意</dt><dd>同じ識別子の契約。権限は別に確認します。</dd></div></dl></div>
+<pre data-output tabindex="0" hidden></pre><noscript><p>実行にはJavaScriptが必要です。下のXMLはそのまま読めます。</p></noscript>
+</section><section id="sample" class="guide-card"><p class="index">AR-XML / EXAMPLE</p><h2>機器の記述ファイルを読む</h2>
+<p><code>capability</code> が機能、<code>interface</code> が接続の入口、<code>http:operation</code> がここで使う読み取り方法です。結果の <code>state</code> は文字列で返ります。</p>
+<pre tabindex="0"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;ar-entity xmlns=&quot;https://relink.dev/ns/arxml/core/0.1&quot;
+           xmlns:http=&quot;https://relink.dev/ns/arxml/http/0.1&quot;
+           version=&quot;0.1&quot;&gt;
+  &lt;interfaces&gt;
+    &lt;interface id=&quot;room-web&quot;&gt;
+      &lt;realization&gt;&lt;http:api base=&quot;./&quot; /&gt;&lt;/realization&gt;
+    &lt;/interface&gt;
+  &lt;/interfaces&gt;
+  &lt;capabilities&gt;
+    &lt;capability id=&quot;projector-status&quot; type=&quot;https://example.org/contracts/projector/read-status/1&quot;&gt;
+      &lt;invocation&gt;
+        &lt;result&gt;
+          &lt;outputs&gt;&lt;output name=&quot;state&quot; type=&quot;string&quot; /&gt;&lt;/outputs&gt;
+          &lt;representations&gt;&lt;representation media-type=&quot;application/json&quot; /&gt;&lt;/representations&gt;
+        &lt;/result&gt;
+      &lt;/invocation&gt;
+      &lt;interface-uses&gt;
+        &lt;interface-use ref=&quot;room-web&quot;&gt;
+          &lt;mapping&gt;&lt;http:operation method=&quot;GET&quot; path=&quot;projector-status.json&quot; /&gt;&lt;/mapping&gt;
+        &lt;/interface-use&gt;
+      &lt;/interface-uses&gt;
+    &lt;/capability&gt;
+  &lt;/capabilities&gt;
+&lt;/ar-entity&gt;</code></pre><p><a href="examples/meeting-room.arxml" download>生のAR-XMLをダウンロード <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10 M9 4l4 4-4 4"/></svg></a> · <a href="applications.html">アプリケーション向けガイド <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10 M9 4l4 4-4 4"/></svg></a></p></section></div>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · 公開仕様と参照実装</p><a href="https://github.com/ranmaru50/relink-site">サイトのソース <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
+<script type="module" src="assets/projector-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | Try a projector status read</title>
+<meta name="description" content="Discover a capability in AR-XML and read mock status. No setup or physical device is needed.">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/en/demo.html">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/demo.html">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | Try a projector status read">
+<meta property="og:description" content="Discover a capability in AR-XML and read mock status. No setup or physical device is needed.">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/en/demo.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | Try a projector status read">
+<meta name="twitter:description" content="Discover a capability in AR-XML and read mock status. No setup or physical device is needed.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="../favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="./">Overview</a>
+<a href="./#guides" aria-current="page">Role guides</a>
+<a href="smart-home.html">Technical guide</a>
+<a href="../demo.html" hreflang="ja" lang="ja">日本語</a>
+</nav></div></header>
+<main id="main" tabindex="-1"><div class="wrap guide-hero"><p class="eyebrow">RELINK / READ-ONLY DEMO</p>
+<h1>Read a projector’s status</h1><p class="lead">Discover a capability in AR-XML and read mock status. No setup or physical device is needed.</p></div>
+<div class="wrap demo-wrap"><section class="demo-box" data-projector-demo>
+<h2>Two distinct actions</h2>
+<p>The real Web Runtime reads XML and JSON included on this site. This does not connect to a Resolver, hardware, or a personal environment.</p>
+<div class="actions"><button type="button" class="button" data-load>1. Read the description</button><button type="button" class="button alt" data-read disabled>2. Read status</button></div>
+<p class="demo-message" data-message role="status">Ready to load the description.</p>
+<div data-summary hidden><dl class="demo-facts"><div><dt>Capability found</dt><dd><code>projector-status</code></dd></div>
+<div><dt>How to connect</dt><dd><code>GET projector-status.json</code></dd></div>
+<div><dt>Provided by the app</dt><dd>A known contract with the same identifier. Permissions are checked separately.</dd></div></dl></div>
+<pre data-output tabindex="0" hidden></pre><noscript><p>Running this example requires JavaScript. You can read the XML below without it.</p></noscript>
+</section><section id="sample" class="guide-card"><p class="index">AR-XML / EXAMPLE</p><h2>Read the description file</h2>
+<p><code>capability</code> declares the feature; <code>interface</code> defines where to connect; <code>http:operation</code> declares this read. The result contains the string <code>state</code>.</p>
+<pre tabindex="0"><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;ar-entity xmlns=&quot;https://relink.dev/ns/arxml/core/0.1&quot;
+           xmlns:http=&quot;https://relink.dev/ns/arxml/http/0.1&quot;
+           version=&quot;0.1&quot;&gt;
+  &lt;interfaces&gt;
+    &lt;interface id=&quot;room-web&quot;&gt;
+      &lt;realization&gt;&lt;http:api base=&quot;./&quot; /&gt;&lt;/realization&gt;
+    &lt;/interface&gt;
+  &lt;/interfaces&gt;
+  &lt;capabilities&gt;
+    &lt;capability id=&quot;projector-status&quot; type=&quot;https://example.org/contracts/projector/read-status/1&quot;&gt;
+      &lt;invocation&gt;
+        &lt;result&gt;
+          &lt;outputs&gt;&lt;output name=&quot;state&quot; type=&quot;string&quot; /&gt;&lt;/outputs&gt;
+          &lt;representations&gt;&lt;representation media-type=&quot;application/json&quot; /&gt;&lt;/representations&gt;
+        &lt;/result&gt;
+      &lt;/invocation&gt;
+      &lt;interface-uses&gt;
+        &lt;interface-use ref=&quot;room-web&quot;&gt;
+          &lt;mapping&gt;&lt;http:operation method=&quot;GET&quot; path=&quot;projector-status.json&quot; /&gt;&lt;/mapping&gt;
+        &lt;/interface-use&gt;
+      &lt;/interface-uses&gt;
+    &lt;/capability&gt;
+  &lt;/capabilities&gt;
+&lt;/ar-entity&gt;</code></pre><p><a href="../examples/meeting-room.arxml" download>Download the raw AR-XML <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10 M9 4l4 4-4 4"/></svg></a> · <a href="applications.html">Application guide <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10 M9 4l4 4-4 4"/></svg></a></p></section></div>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · Public specs and reference implementations</p><a href="https://github.com/ranmaru50/relink-site">Site source <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
+<script type="module" src="../assets/projector-demo.js"></script>
+</body>
+</html>

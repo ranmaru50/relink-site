@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ar-entity xmlns="https://relink.dev/ns/arxml/core/0.1" version="0.1">
+  <capabilities>
+    <capability id="housekeeping-request"
+                type="https://example.org/contracts/housekeeping/request/1" />
+  </capabilities>
+</ar-entity>

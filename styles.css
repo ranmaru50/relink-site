@@ -100,3 +100,31 @@ pre code{overflow-wrap:normal}
 .guide-card ol+p,.guide-card p+ol,.guide-card pre+ol,.toc ol+p{margin-top:.8rem}
 @media(max-width:760px){.role-cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:530px){.lane ol{grid-template-columns:minmax(0,1fr);gap:1.1rem}.lane li:not(:last-child)::after{left:1rem;top:calc(100% + .35rem);transform:rotate(135deg)}}
+.component-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;padding:0;list-style:none;counter-reset:component}
+.component-flow li{counter-increment:component;background:#fcf9f0;border:1px solid var(--rule);padding:.75rem .85rem}
+.component-flow li::before{content:"0" counter(component);font:650 .75rem var(--mono);color:var(--accent);display:block;margin-bottom:.35rem}
+.component-flow p{color:var(--muted);font-size:.9rem;margin-top:.28rem}
+.xml-preview,.demo-box{border:1px solid var(--rule);background:#fcf9f0;padding:1rem;margin-block:.95rem}
+.xml-preview summary{cursor:pointer;font-weight:700}
+.xml-preview pre{margin-block:.7rem}
+.xml-preview p{margin-top:.62rem}
+.demo-wrap{max-width:850px;padding-bottom:3rem}
+.demo-box h2,.demo-box h3{margin:0 0 .4rem}
+.demo-box button,.demo-box select{font:inherit;cursor:pointer}
+.demo-box button:disabled{opacity:.62;cursor:not-allowed}
+.demo-box select{background:white;color:var(--ink);border:1px solid var(--rule);padding:.42rem}
+.demo-box .actions{margin-top:.75rem}
+.demo-message,.demo-output{margin-top:.8rem}
+.demo-output{display:block}
+.demo-facts{display:grid;gap:.55rem}
+.demo-facts div{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,2fr);gap:.3rem .65rem}
+.demo-facts dt{font-weight:700}
+.demo-facts dd{margin:0}
+.maturity{margin-block:1rem 1.35rem}
+.maturity th,.maturity td{overflow-wrap:anywhere}
+.maturity td:last-child{width:46%;font-weight:500}
+.maturity th:first-child{width:26%}
+.guide-hero h1{word-break:auto-phrase}
+@media(max-width:800px){.component-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.component-flow{grid-template-columns:minmax(0,1fr)}.demo-facts div{grid-template-columns:minmax(0,1fr)}}
+.hero-demo-link{margin-top:.75rem;font-size:.95rem;font-weight:680}
