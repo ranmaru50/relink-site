@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RELink 技術ガイド | IDから温度の読み取りまで</title>
-<meta name="description" content="Pico 2 Wの公開ラボを例に、L1の解決、AR-XML Draft 5とRuntime、L2検証の境界をたどります。">
+<title>RELink 技術ガイド | Reference Labの試し方</title>
+<meta name="description" content="Pico 2 W向けAR-XMLの例と、Reference Labを自分の環境で構築し温度を読む流れを紹介します。">
 <link rel="canonical" href="https://ranmaru50.github.io/relink-site/smart-home.html">
 <link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/smart-home.html">
 <link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/smart-home.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RELink 技術ガイド | IDから温度の読み取りまで">
-<meta property="og:description" content="Pico 2 Wの公開ラボを例に、L1の解決、AR-XML Draft 5とRuntime、L2検証の境界をたどります。">
+<meta property="og:title" content="RELink 技術ガイド | Reference Labの試し方">
+<meta property="og:description" content="Pico 2 W向けAR-XMLの例と、Reference Labを自分の環境で構築し温度を読む流れを紹介します。">
 <meta property="og:url" content="https://ranmaru50.github.io/relink-site/smart-home.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="RELink 技術ガイド | IDから温度の読み取りまで">
-<meta name="twitter:description" content="Pico 2 Wの公開ラボを例に、L1の解決、AR-XML Draft 5とRuntime、L2検証の境界をたどります。">
+<meta name="twitter:title" content="RELink 技術ガイド | Reference Labの試し方">
+<meta name="twitter:description" content="Pico 2 W向けAR-XMLの例と、Reference Labを自分の環境で構築し温度を読む流れを紹介します。">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -28,56 +28,17 @@
 <a href="en/smart-home.html" hreflang="en" lang="en">English</a>
 </nav></div></header>
 <main id="main" tabindex="-1">
-<div class="wrap guide-hero">
-<p class="eyebrow">RELINK / FIELD GUIDE</p>
-<h1>機器IDから、温度の読み取りまで。</h1>
-<p class="lead">Pico 2 Wの公開ラボを例に、L1の解決、AR-XML Draft 5とRuntime、L2検証の境界をたどります。</p></div><div class="wrap guide-grid">
-<nav class="toc" aria-label="このガイドの内容"><strong>このガイドの内容</strong>
-<ol>
-<li><a href="#resolver">機器IDから記述URLを得る <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a>
-</li>
-<li><a href="#description">AR-XMLから機能と接続方法を読む <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a>
-</li>
-<li><a href="#runtime">アプリが選んだ機能だけを呼ぶ <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a>
-</li>
-<li><a href="#security">L2では何を確かめるか <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a>
-</li>
-<li><a href="#deployment">自分の環境で試す <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a>
-</li></ol>
-</nav><div>
-<section class="guide-card" id="resolver"><span id="architecture" class="alias" aria-hidden="true"></span><span id="scenario" class="alias" aria-hidden="true"></span>
-<p class="index">01 / 解決</p>
-<h2>機器IDから記述URLを得る</h2>
-<p>この例ではPico 2 WのAnchor URLを使います。Resolverは機器を操作せず、HTTP 303で現在の記述URLを返します。下のコマンドはリダイレクトを追わず、その応答を表示するだけです。</p>
-<pre><code>curl -sS -D - -o /dev/null \
-  https://resolver.lunasystem.work/relink/550e8400-e29b-41d4-a716-446655440000</code></pre>
-<p><code>Location</code>の先が機器記述です。<a href="https://lab.lunasystem.work/arxml/pico2w.arxml">公開AR-XML <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> / <a href="https://github.com/ranmaru50/relink-resolver/blob/main/docs/specs/resolver-core-0.1.ja.md">L1仕様 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p>
-</section>
-<section class="guide-card" id="description">
-<p class="index">02 / 発見</p>
-<h2>AR-XMLから機能と接続方法を読む</h2>
-<p>AR-XMLは機器の機能と接続方法を記述する言語です。画面のレイアウトは記述しません。Draft 5では、何ができるかを表すCapabilityと、どこへどう接続するかを表すInterfaceを分け、InterfaceUseで結びます。</p>
-<p>相対URLは、アプリのページではなく、取得した最終AR-XMLのURLを基準に解決します。<a href="https://github.com/ranmaru50/relink-web-runtime/blob/v0.3.0/docs/specs/arxml-core-0.1-draft5-ja.md">AR-XML Draft 5の仕様 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p>
-</section>
-<section class="guide-card" id="runtime"><span id="get-temperature" class="alias" aria-hidden="true"></span><span id="set-light" class="alias" aria-hidden="true"></span><span id="api" class="alias" aria-hidden="true"></span><span id="automation" class="alias" aria-hidden="true"></span>
-<p class="index">03 / 実行</p>
-<h2>アプリが選んだ機能だけを呼ぶ</h2>
-<p><a href="https://lab.lunasystem.work/">Reference Lab <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a>でAR-XMLを読み込んでから、温度を読む操作を選びます。Web Runtimeによる読み込み・検証だけでは、機器への命令は発生しません。アプリまたは利用者が明示的に機能を呼び出します。</p>
-<p>温度はRP2350の内部温度です。LED操作は別の機能で、温度確認には不要です。<a href="https://github.com/ranmaru50/relink-web-runtime/blob/v0.3.0/docs/api.ja.md">Runtime API <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p>
-</section>
-<section class="guide-card" id="security">
-<p class="index">04 / 検証</p>
-<h2>L2では何を確かめるか</h2>
-<p><a href="https://lab.lunasystem.work/l2.html">L2検証画面 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a>は、署名付きの解決情報を独立した信頼設定で照合する読み取り専用のプレビューです。信頼設定なしでは <code>UNVERIFIED</code> になり、署名検証を機器の認証や操作権限としては扱いません。</p><ul>
-<li><code>statement-only</code>：署名付きの解決情報を検証します。</li>
-<li><code>l1-bound</code>：L1の元の303 <code>Location</code>との一致も必要です。ブラウザーのFetchでそのヘッダーを読めなければ <code>UNVERIFIED</code> になり、検証を省略して成功扱いにはしません。</li></ul>
-<p><a href="https://github.com/ranmaru50/relink-resolver/blob/main/docs/specs/resolver-l2-0.1-draft.ja.md">L2ドラフト <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> / <a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/l2-preview.md">プレビューの検証条件 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p>
-</section>
-<section class="guide-card" id="deployment">
-<p class="index">05 / 次へ</p>
-<h2>自分の環境で試す</h2>
-<p><a href="https://github.com/ranmaru50/relink-reference-lab/tree/v0.3.0">Reference Lab v0.3.0のセットアップ <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a>から、参照構成を再現できます。実装の変更に対する検証は<a href="https://github.com/ranmaru50/relink-testbed">独立Testbed <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a>を参照してください。公開デモや試験結果は、本番環境の認可や安全性を保証するものではありません。</p>
-</section></div></div>
+<div class="wrap guide-hero"><p class="eyebrow">RELINK / FIELD GUIDE</p><h1>Reference Labで、温度を読むまで。</h1>
+<p class="lead">機器なしで読めるサンプルと、自分の環境でPico 2 Wを動かす手順を分けて案内します。</p></div>
+<div class="wrap guide-grid"><nav class="toc" aria-label="このガイドの内容"><strong>このガイドの内容</strong><ol><li><a href="#deployment">最初はサンプルから <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li>
+<li><a href="#resolver">機器の記述までたどる <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li>
+<li><a href="#description">使える機能を確認する <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li>
+<li><a href="#runtime">温度を読んでみる <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li>
+<li><a href="#security">L2は解決情報を検証する <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li></ol></nav><div><section id="deployment" class="guide-card"><p class="index">01 / SETUP</p><h2>最初はサンプルから</h2><p>機器なしでも、Pico 2 W用のAR-XMLを開けば記述と機能の対応を読めます。温度の実測やLED操作には、Pico 2 Wと自分の環境で動くReference Labが必要です。</p><p><a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/public/arxml/pico2w.arxml">AR-XMLの例 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/integrated-setup.ja.md">統合セットアップ手順 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-reference-lab/tree/v0.3.0">Reference Labのソース <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section>
+<section id="resolver" class="guide-card"><span class="alias" id="scenario" aria-hidden="true"></span><span class="alias" id="architecture" aria-hidden="true"></span><p class="index">02 / RESOLVE</p><h2>機器の記述までたどる</h2><p>構築後、自分のLab画面でResolverのAnchor URLを入力し、「Entity を読み込む」を押します。L1のResolverはHTTP 303で機器記述のURLを返し、機器のAPIは呼び出しません。</p><p><a href="https://github.com/ranmaru50/relink-resolver/blob/main/docs/specs/resolver-core-0.1.ja.md">Resolver L1の仕様 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section>
+<section id="description" class="guide-card"><p class="index">03 / DISCOVER</p><h2>使える機能を確認する</h2><p>AR-XMLは機器の機能と接続方法を記述する言語です。画面レイアウトではありません。Draft 5では、何ができるか（Capability）と、どこにどう接続するか（Interface）を分け、InterfaceUseで結びます。相対URLの基準は、アプリではなく最終的に取得したAR-XMLのURLです。</p><p><a href="https://github.com/ranmaru50/relink-web-runtime/blob/v0.3.0/docs/specs/arxml-core-0.1-draft5-ja.md">AR-XML Draft 5の仕様 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section>
+<section id="runtime" class="guide-card"><span class="alias" id="get-temperature" aria-hidden="true"></span><span class="alias" id="set-light" aria-hidden="true"></span><span class="alias" id="api" aria-hidden="true"></span><span class="alias" id="automation" aria-hidden="true"></span><p class="index">04 / INVOKE</p><h2>温度を読んでみる</h2><p>機能一覧に温度とLEDが表示されたら、「コントローラー温度を読み取る」を押し、結果の値を確認します。RP2350のチップ内部温度であり、室温ではありません。読み込みだけでは機器は動かず、操作にはアプリや利用者による明示的な呼び出しが必要です。</p><p><a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/README.ja.md#操作方法">Labの操作手順 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section>
+<section id="security" class="guide-card"><p class="index">05 / L2 DRAFT</p><h2>L2は解決情報を検証する</h2><p>L2は、別経路で用意した信頼情報と照らし合わせ、Resolverから得た署名付き解決情報を検証するドラフトです。Reference LabのL2プレビューは実機のL1画面と分離され、機器への命令を送りません。機器の認証やAPIの利用権限は別途必要です。</p><p><a href="https://github.com/ranmaru50/relink-resolver/blob/main/docs/specs/resolver-l2-0.1-draft.ja.md">L2ドラフト <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/l2-preview.md">自環境でL2を試す条件 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section></div></div>
 </main>
 <footer class="wrap footer-row">
 <p>Real Entity Link · 公開仕様と参照実装</p><a href="https://github.com/ranmaru50/relink-site">サイトのソース <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>

@@ -84,3 +84,7 @@ pre code{overflow-wrap:normal}
 @media(max-width:790px){.hero{grid-template-columns:minmax(0,1fr)}.hero h1{max-width:18ch}.flow{max-width:42rem}.guide-grid{grid-template-columns:minmax(0,1fr)}.toc{max-width:36rem}}
 @media(max-width:550px){.cards{grid-template-columns:minmax(0,1fr)}.site-nav{font-size:.82rem}.map th,.map td{padding:.56rem .33rem;font-size:.82rem}.map td:last-child{width:24%}.bar{min-height:0}.flow{box-shadow:4px 4px 0 #d9d3c3}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.steps{padding-left:1.42rem;color:var(--muted)}
+.steps li+li{margin-top:.38rem}
+.howto{max-width:54rem;padding:1rem 1.25rem 1rem 2.5rem;background:#fcf9f0;border:1px solid var(--rule)}
+.note{max-width:54rem;margin-top:1rem;color:var(--muted);font-size:.95rem}
