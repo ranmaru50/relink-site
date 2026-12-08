@@ -1,107 +1,99 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="RELink gives people and software a common Web path to discover what a physical Entity is, what it can do, and which Interfaces can be used." />
-    <meta name="theme-color" content="#071b2b" />
-    <link rel="canonical" href="https://ranmaru50.github.io/relink-site/en/" />
-    <link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/" />
-    <link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/" />
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="RELink" />
-    <meta property="og:title" content="RELink — Physical Entity Discovery" />
-    <meta property="og:description" content="A common path from physical Entities to their current Description and Capabilities, without replacing existing Web APIs or device protocols." />
-    <meta property="og:url" content="https://ranmaru50.github.io/relink-site/en/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="RELink — Physical Entity Discovery" />
-    <meta name="twitter:description" content="Discover what physical things are — and what they can do." />
-    <title>RELink — Physical Entity Discovery</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css" />
-    <script src="../script.js" defer></script>
-  </head>
-  <body class="relink-home">
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="RELink home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>RELink</span></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" aria-label="Main navigation">
-        <a href="#what">What</a><a href="#gap">Why RELink?</a><a href="#lab">Reference Lab</a><a href="#comparison">Comparison</a><a href="#how">How it works</a><a href="#projects">Projects</a><a class="guide-nav-link" href="smart-home.html">Guide ↗</a><a class="language-switch" href="../index.html">日本語 ↗</a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="home-hero home-shell">
-        <div class="home-eyebrow"><span>PHYSICAL ENTITY DISCOVERY</span><span>L1 REFERENCE LAB · IMPLEMENTED BASELINE</span></div>
-        <div class="home-hero__grid">
-          <div><p class="home-kicker">WHAT RELINK DOES</p><h1>Discover what the thing<br />in front of you <em>is — and<br />what it can do</em>.</h1><p class="home-lead">RELink is a common discovery path for physical Entities. It starts from a Physical Anchor, reaches the current Entity Description, and presents Capabilities and usable Interfaces to both people and software.</p><p class="home-boundary">RELink is not a new IoT transport or Web API standard. It is a Physical Entity-side entry point to existing HTTP(S), WoT, BLE, MQTT, OPC UA, and vendor APIs.</p><div class="home-actions"><a class="home-button primary" href="#lab">See the physical Reference Lab <span>↓</span></a><a class="home-button secondary" href="smart-home.html">Read the implementation guide <span>↗</span></a></div></div>
-          <aside class="home-hero__questions" aria-label="Questions RELink answers"><p>THE DEVICE IS HERE.</p><h2>But software<br />does not yet know:</h2><ul><li><span>01</span>What is it?</li><li><span>02</span>What can it do?</li><li><span>03</span>Where is its current Interface?</li></ul><div><strong>RELink</strong><span> makes this discoverable.</span></div></aside>
-        </div>
-      </section>
-
-      <section id="what" class="home-section home-shell what-section">
-        <div class="home-index">01 / WHAT RELINK ADDS</div>
-        <div class="home-section-head"><div><p class="home-kicker">A COMMON ENTRY POINT</p><h2>Make the meaning<br /><em>after the URL</em> consistent.</h2></div><p>QR and NFC can already give someone a URL. The missing shared rule is whether that URL leads to a page, an API, an admin screen, a WoT TD, or an Entity Description — and how a Consumer discovers a Capability there.</p></div>
-        <div class="home-before-after"><article><small>EXISTING WEB IS ENOUGH FOR</small><strong>Physical object → QR / NFC → URL</strong><p>A stable URL and ordinary HTTP redirect can reach a current location. They do not standardize the meaning or Capabilities at that location.</p></article><article class="home-before-after__result"><small>RELINK ADDS</small><strong>Physical Anchor → Entity → Capability → Interface</strong><p>RELink defines a path from a physical Anchor to the current Description and semantic Capabilities. Existing technologies can still execute the work.</p></article></div>
-        <div class="discovery-map" aria-label="RELink discovery flow"><div><small>PHYSICAL PRESENCE</small><strong>Physical<br />Entity</strong></div><i>→</i><div><small>STABLE ENTRY</small><strong>Physical<br />Anchor</strong></div><i>→</i><div><small>INDIRECTION</small><strong>Resolver<br /><span>303</span></strong></div><i>→</i><div><small>DESCRIPTION</small><strong>Entity<br />Description</strong></div><i>→</i><div><small>MEANING</small><strong>Capability</strong></div><i>→</i><div><small>EXECUTION</small><strong>Existing<br />Interface</strong></div></div>
-      </section>
-
-      <section id="gap" class="home-section home-shell gap-section">
-        <div class="home-index">02 / THE GAP BETWEEN STRONG TECHNOLOGIES</div>
-        <div class="home-section-head"><div><p class="home-kicker">WHY RELINK?</p><h2>Existing technologies are strong.<br />The gap is <em>between</em> them.</h2></div><p>QR and NFC work well as physical entry points. BLE is effective nearby. Web APIs and OpenAPI serve information services. OAuth and WebAuthn support authentication. WoT, OPC UA, and GS1 are strong foundations in their own domains.</p></div>
-        <div class="gap-copy-grid"><p>The problem is not that these technologies are unusable. They are <strong>usable individually, but difficult to compose collectively</strong>. It is still difficult to use one shared path all the way from finding a physical thing, understanding what it is and can do, and reaching its current usable endpoint.</p><p>In practice, proprietary apps, SDKs, UIs, and vendor-specific integrations become the glue that fills this gap again and again. RELink does not replace them. It creates a common entry for discovery, understanding meaning, and presenting a route for use.</p></div>
-        <figure class="gap-figure"><img src="../assets/relink-coverage-en.svg" width="1200" height="690" alt="Diagram showing that QR and NFC, BLE, Web APIs and OpenAPI, OAuth and WebAuthn, and domain technologies such as WoT, OPC UA, and GS1 are strong in their own areas, while RELink connects them as a thin interoperability layer" /><figcaption><span>HOW TO READ THIS</span> Existing technologies are not weak. Each is strong for a distinct problem; RELink addresses the common path between them.</figcaption></figure>
-        <div class="gap-layer"><div><small>ABOVE THE LAYER</small><strong>Human · Web App · AI Agent · Robot · Business Logic</strong></div><div class="gap-layer__center"><small>THIN INTEROPERABILITY LAYER</small><strong>Physical Anchor → Resolver → AR-XML → Capability / Interface</strong></div><div><small>BELOW THE LAYER</small><strong>Physical Entity · Web Service · Legacy Device · Sensor · Passive Object</strong></div></div>
-        <p class="gap-summary">RELink is a thin interoperability layer, but it spans a wide boundary above and below it. It sits on Web APIs, BLE, and existing authentication technologies while giving physical Entities and software a common path. It will not eliminate dedicated apps immediately; it makes reducing that dependency possible.</p>
-      </section>
-
-      <section id="lab" class="home-section home-shell lab-section">
-        <div class="home-index light">03 / REFERENCE LAB</div>
-        <div class="home-section-head"><div><p class="home-kicker mint">PHYSICAL PATH</p><h2>Not only a concept:<br />connect it to a <em>Pico 2 W</em>.</h2></div><p>The RELink Pico 2 W Reference Lab connects an existing Resolver, AR-XML, Web Runtime, Capability API, gateway, and physical device while preserving their separate responsibilities.</p></div>
-        <div class="lab-proof"><article class="lab-proof__chain"><small>DISCOVERY / DESCRIPTION PLANE</small><div><span>Anchor</span><i>→</i><span>Resolver</span><i>→</i><span>AR-XML</span><i>→</i><strong>Web Runtime</strong></div><p><code>load()</code> retrieves, interprets, and exposes a Description. It does not operate a device.</p></article><article class="lab-proof__chain"><small>EXPLICIT EXECUTION PLANE</small><div><span>Human / Web App</span><i>→</i><span>RuntimeCapability.<wbr />invoke()</span><i>→</i><span>Capability API</span><i>→</i><strong>Pico 2 W</strong></div><p>Only an explicit <code>invoke()</code> request reaches the physical Entity through the Capability API.</p></article></div>
-        <div class="lab-grid"><article><small>PHYSICAL OUTPUT</small><h3>Onboard LED</h3><p>A physical path for LED ON / OFF through <code>light.setState</code>.</p></article><article><small>PHYSICAL INPUT</small><h3>RP2350 temperature</h3><p>Internal temperature reading through <code>temperature.read</code>. It is not a claim of accurate room-temperature measurement.</p></article><article><small>IMPLEMENTATION BOUNDARY</small><h3>Not L2 or production security</h3><p>This covers an explicit-execution L1 reference path, not Trust, authorization, full conformance, or production security.</p></article></div>
-        <a class="home-link light-link" href="https://github.com/ranmaru50/relink-reference-lab" rel="noreferrer">Read the Reference Lab scope and acceptance notes <span>↗</span></a>
-      </section>
-
-      <section id="comparison" class="home-section home-shell comparison-section">
-        <div class="home-index">04 / EXISTING TECHNOLOGIES</div>
-        <div class="home-section-head"><div><p class="home-kicker">COMPLEMENT, NOT REPLACEMENT</p><h2>Do not replace existing tech.<br />Connect it from the <em>Entity</em>.</h2></div><p>RELink does not attempt to unify each transport, API, Thing Description, or product identifier. Its role is to provide a common entry from a Physical Entity to those existing technologies.</p></div>
-        <div class="comparison-table" role="region" aria-label="How RELink relates to existing technologies" tabindex="0"><table><thead><tr><th>Technology</th><th>Main concern</th><th>Relation to RELink</th></tr></thead><tbody><tr><th>QR / NFC URL</th><td>Move from a physical object to a URL</td><td>Does not standardize the meaning or Capabilities at the URL</td></tr><tr><th>GS1</th><td>Identify products and logistics objects</td><td>Operational Capability discovery is not its main concern</td></tr><tr><th>WoT TD</th><td>Describe Thing interactions</td><td>Different from a physical path to the current TD</td></tr><tr><th>OpenAPI</th><td>Describe one Web API and its data</td><td>Does not model a Physical Entity or Anchor</td></tr><tr><th>MQTT / OPC UA / BLE</th><td>Messaging, industry, or proximity communication</td><td>Can become a Capability Interface</td></tr><tr class="comparison-table__focus"><th>RELink</th><td>Common resolution from a Physical Entity to a Capability</td><td>Uses existing APIs and transports where appropriate</td></tr></tbody></table></div>
-        <p class="home-note"><span>EXAMPLE</span> One <code>light.setState</code> Capability may offer HTTPS POST, WoT TD, BLE, or a vendor-specific adapter. The current Web Runtime is HTTP(S)-centred; that is an implementation boundary, not a restriction of the RELink architecture.</p>
-      </section>
-
-      <section id="who" class="home-section home-shell audience-section">
-        <div class="home-index">05 / WHEN RELINK HELPS</div>
-        <div class="home-section-head"><div><p class="home-kicker">USE IT WHEN DISCOVERY MATTERS</p><h2>Use it when discovering<br />the <em>Entity</em> matters.</h2></div><p>For one device, one application, and one known API, a direct REST API is simpler. RELink is not an extra layer for that situation.</p></div>
-        <div class="audience-grid"><article><small>APPLICATION / WEB</small><h3>Use Entities without prior API knowledge</h3><p>Developers who want to discover a Capability rather than embed every individual API in advance.</p></article><article><small>DEVICE / PRODUCT</small><h3>Add an entry point without replacing existing work</h3><p>Vendors who want to retain APIs, SDKs, WoT, BLE, or MQTT and add a Physical Anchor plus Discovery.</p></article><article><small>SYSTEM INTEGRATION</small><h3>Integrate vendors by meaning</h3><p>People who need to connect devices by Entity and Capability across transport and product differences.</p></article><article><small>AGENT / AUTOMATION</small><h3>Obtain machine-readable options</h3><p>Developers who need to discover what an Entity can do, then apply application policy before explicit invocation.</p></article></div>
-      </section>
-
-      <section id="how" class="home-section home-shell how-section">
-        <div class="home-index light">06 / HOW IT WORKS</div>
-        <div class="home-section-head"><div><p class="home-kicker mint">SMALL, SEPARATE RESPONSIBILITIES</p><h2>Do not make discovery<br />and execution the <em>same thing</em>.</h2></div><p>The smallest Web-native baseline is Physical Anchor, UUID, Resolver, HTTPS, and Entity Description. The Resolver stays deliberately small and never calls an Interface.</p></div>
-        <div class="how-flow"><div class="how-row"><span>01</span><div><small>STABLE PHYSICAL REFERENCE</small><strong>Physical Anchor / UUID</strong></div><p>A stable physical entry to an Entity, suitable for QR, NFC, and similar media.</p></div><div class="how-row"><span>02</span><div><small>DNS-LIKE INDIRECTION</small><strong>Resolver → 303 See Other</strong></div><p>Resolves a UUID to the current Entity Description Location. It does not parse AR-XML or invoke a Capability.</p></div><div class="how-row"><span>03</span><div><small>ENTITY INTERFACE DESCRIPTION</small><strong>AR-XML</strong></div><p>Machine-readable Entity, Capability, Input Contract, Result Contract, and Interface description.</p></div><div class="how-row"><span>04</span><div><small>RUNTIME + APPLICATION</small><strong>Discover, then explicitly invoke</strong></div><p>The Web Runtime exposes Capabilities; a Human or Application calls an Interface only through an explicit request.</p></div></div>
-        <div class="principles-strip"><span>Entity ≠ Location</span><span>Capability ≠ Interface</span><span>Description ≠ Execution</span><span>Resolution ≠ Authentication</span></div>
-      </section>
-
-      <section class="home-section home-shell implementation-section">
-        <div class="home-index">07 / CURRENT BASELINE</div>
-        <div class="home-section-head"><div><p class="home-kicker">WHAT EXISTS TODAY</p><h2>Show the current<br /><em>implementation boundary</em>.</h2></div><p>The Capability model and the Interfaces currently supported by a Runtime are not the same scope. These are the present baselines visible in the public repositories.</p></div>
-        <div class="status-grid"><article><span class="status-pill done">IMPLEMENTED</span><h3>Resolver Core 0.1 / L1</h3><p>UUID-to-HTTPS Description Location path and its Reference Resolver.</p></article><article><span class="status-pill done">IMPLEMENTED</span><h3>Web Runtime 0.1.0</h3><p>Browser AR-XML Draft 4 load / parse / validate / explicit HTTP invocation.</p></article><article><span class="status-pill done">OPERATIONAL</span><h3>Testbed</h3><p>Deterministic fixtures and scenarios that validate Runtime and protocol components independently.</p></article><article><span class="status-pill lab">REFERENCE LAB</span><h3>Pico 2 W L1 path</h3><p>Resolver-mediated loading, Capability API, LED output, and internal-temperature input path.</p></article><article><span class="status-pill draft">DRAFT / STABILIZING</span><h3>AR-XML Core 0.1 Draft 4</h3><p>An Entity Interface Description Language, not UI markup.</p></article><article><span class="status-pill next">NEXT</span><h3>Trust / L2</h3><p>Resolution authenticity, Trust, and broader integration and physical validation remain future work.</p></article></div>
-        <p class="implementation-boundary"><span>BOUNDARY</span> The Reference Lab and representative browser tests do not claim L2 security, production authorization, full conformance, or compatibility across every environment.</p>
-      </section>
-
-      <section id="projects" class="home-section home-shell projects-section">
-        <div class="home-index">08 / SPECIFICATIONS &amp; IMPLEMENTATIONS</div>
-        <div class="home-section-head"><div><p class="home-kicker">READ THE ACTUAL WORK</p><h2>From the concept to<br />public code and specs.</h2></div><p>RELink is an experimental architecture. Its specifications, Runtime, Resolver, Testbed, and Reference Lab are published separately so their responsibilities and evidence boundaries can be followed.</p></div>
-        <div class="project-links"><a href="https://github.com/ranmaru50/relink-reference-lab" rel="noreferrer"><span>01 / PHYSICAL REFERENCE</span><strong>RELink Pico 2 W Reference Lab</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-resolver" rel="noreferrer"><span>02 / RESOLUTION</span><strong>RELink Resolver Core &amp; Reference Resolver</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-web-runtime" rel="noreferrer"><span>03 / BROWSER RUNTIME</span><strong>RELink Web Runtime 0.1.0</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-testbed" rel="noreferrer"><span>04 / VERIFICATION</span><strong>RELink Testbed</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-web-runtime/blob/main/docs/specs/arxml-core-0.1-draft4.md" rel="noreferrer"><span>05 / SPECIFICATION</span><strong>AR-XML Core 0.1 Draft 4</strong><b>↗</b></a><a href="smart-home.html"><span>06 / TECHNICAL GUIDE</span><strong>Build a Smart Home with RELink</strong><b>↗</b></a></div>
-      </section>
-
-      <section id="vision" class="vision-section home-shell"><div><p class="home-kicker mint">VISION, KEPT SMALL</p><h2>Do not replace the Web.<br />Let physical Entities <em>participate</em> in it.</h2></div><p>RELink does not aim to replace Web APIs, WoT, GS1, OPC UA, AAS, BLE, or vendor systems. Its direction is to let a Physical Entity be a shared way into those different ecosystems.</p><blockquote>Do not rebuild the Web for AR.<br />Bring physical space onto the Web.</blockquote></section>
-    </main>
-
-    <footer class="site-footer home-footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>RELink</span></a><p>Physical Entity Discovery / Experimental architecture</p><a href="https://github.com/ranmaru50" rel="noreferrer">GitHub ↗</a></footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | From a device to what it can do</title>
+<meta name="description" content="RELink connects device identifiers to current descriptions and capabilities. Try the Pico 2 W reference lab or preview signed L2 resolution.">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/en/">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | From a device to what it can do">
+<meta property="og:description" content="RELink connects device identifiers to current descriptions and capabilities. Try the Pico 2 W reference lab or preview signed L2 resolution.">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/en/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | From a device to what it can do">
+<meta name="twitter:description" content="RELink connects device identifiers to current descriptions and capabilities. Try the Pico 2 W reference lab or preview signed L2 resolution.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="../favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="./" aria-current="page">Overview</a>
+<a href="smart-home.html">Technical guide</a>
+<a href="../" hreflang="ja" lang="ja">日本語</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<section id="what" class="wrap hero">
+<div class="hero-copy">
+<p class="eyebrow">REAL ENTITY LINK / PROJECT OVERVIEW</p>
+<h1>From a device to what it can do.</h1>
+<p class="lead">Start with a device’s QR code or ID. Find its current description, see what the device can do, and learn which API to call. RELink is the discovery layer between physical devices and applications.</p><div class="actions"><a class="button" href="#lab">Choose a demo <span aria-hidden="true">↓</span></a><a class="button alt" href="smart-home.html">Read the technical guide <span aria-hidden="true">↗</span></a></div></div>
+<figure class="flow" id="how"><figcaption><span>THE REFERENCE LAB PATH</span><span>L1</span></figcaption>
+<ol>
+<li><span class="node-no">01</span><div><strong>Identify the device</strong><small>Anchor / UUID</small></div>
+</li>
+<li><span class="node-no">02</span><div><strong>Find its description</strong><small>Resolver L1 · HTTP 303</small></div>
+</li>
+<li><span class="node-no">03</span><div><strong>Discover its capabilities</strong><small>AR-XML · Web Runtime</small></div>
+</li>
+<li><span class="node-no">04</span><div><strong>Invoke only when needed</strong><small>Explicit application action</small></div>
+</li></ol>
+</figure>
+</section><aside class="strip"><div class="wrap">
+<p>L1: live device demo</p>
+<p>L2: read-only preview</p>
+<p>AR-XML: 0.1 Draft 5</p></div></aside>
+<section id="lab" class="section"><div class="wrap"><div class="section-head">
+<p class="index">01 / DEMOS</p>
+<h2>Start with a working demo</h2>
+<p>Try device discovery and signed resolution verification as two separate paths.</p></div><div class="cards">
+<article class="card">
+<p class="tag">Live device / L1</p>
+<h3>Read the Pico 2 W temperature</h3>
+<p>Follow a device ID to its description, then explicitly invoke a capability through the Web Runtime. The reading is the chip’s internal temperature, not room temperature.</p><a href="https://lab.lunasystem.work/">Open the live lab <span aria-hidden="true">↗</span></a>
+</article>
+<article class="card">
+<p class="tag draft">Preview / L2</p>
+<h3>Verify signed resolution</h3>
+<p>Use independently configured trust information to verify signed Resolver data. This demo does not load AR-XML or operate a device.</p><a href="https://lab.lunasystem.work/l2.html">Open the L2 preview <span aria-hidden="true">↗</span></a>
+</article></div></div>
+</section>
+<section id="projects" class="section"><div class="wrap"><div class="section-head">
+<p class="index">02 / STATUS</p>
+<h2>What’s available now</h2>
+<p>Released implementations and draft specifications are listed separately. A successful demo does not establish production authorization or full conformance.</p></div>
+<table class="map">
+<thead>
+<tr><th scope="col">Component</th><th scope="col">Published or demonstrated scope</th><th scope="col">Source</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Resolver L1</th><td>Core 0.1. Resolves a UUID to the current description URL, as used in the live lab.</td><td><a href="https://github.com/ranmaru50/relink-resolver">Code and specs <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Resolver L2</th><td>0.1 draft. The v0.1.0-alpha.1 release previews signed resolution.</td><td><a href="https://github.com/ranmaru50/relink-resolver/releases/tag/v0.1.0-alpha.1">Alpha release <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">AR-XML / Runtime</th><td>AR-XML Core 0.1 Draft 5. Web Runtime v0.3.0 implements capability discovery and explicit invocation.</td><td><a href="https://github.com/ranmaru50/relink-web-runtime/releases/tag/v0.3.0">Runtime v0.3.0 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Reference Lab</th><td>v0.3.0. A live L1 / Draft 5 path and a separate L2 preview.</td><td><a href="https://github.com/ranmaru50/relink-reference-lab/releases/tag/v0.3.0">Lab v0.3.0 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Testbed</th><td>Independent test repository, with separate L1 and L2 draft catalogs.</td><td><a href="https://github.com/ranmaru50/relink-testbed">Test repository <span aria-hidden="true">↗</span></a></td></tr>
+</tbody></table></div>
+</section>
+<section id="comparison" class="section"><div class="wrap"><span id="gap" class="alias" aria-hidden="true"></span><span id="who" class="alias" aria-hidden="true"></span><span id="vision" class="alias" aria-hidden="true"></span><div class="section-head">
+<p class="index">03 / BOUNDARIES</p>
+<h2>Where RELink fits</h2></div><div class="questions">
+<details><summary>Why not just use a URL?</summary>
+<p>A URL points to a location, and that location can change. RELink separates the device identifier from the current description URL and lets the application read both what a capability means and how to call it.</p>
+</details>
+<details><summary>Does RELink replace IoT protocols or Web APIs?</summary>
+<p>No. It provides a discovery entry point for the physical entity. Existing APIs and supported protocols still carry the actual traffic.</p>
+</details>
+<details><summary>Does a valid signature let me operate a device?</summary>
+<p>No. L2 verifies resolution data. Device identity, the validity of a description, and permission to invoke an API are separate questions.</p>
+</details></div></div>
+</section>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · Public specs and reference implementations</p><a href="https://github.com/ranmaru50/relink-site">Site source <span aria-hidden="true">↗</span></a></footer>
+</body>
 </html>

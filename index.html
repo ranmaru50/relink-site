@@ -1,117 +1,99 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="RELinkは、目の前の物理Entityが何者で何ができ、どのInterfaceから利用できるかを、人間と機械がWeb経由で発見できるようにする共通経路です。" />
-    <meta name="theme-color" content="#071b2b" />
-    <link rel="canonical" href="https://ranmaru50.github.io/relink-site/" />
-    <link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/" />
-    <link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="RELink" />
-    <meta property="og:title" content="RELink — Physical Entity Discovery" />
-    <meta property="og:description" content="物理Entityから、現在のDescriptionとCapabilityへ到達する共通経路。既存のWeb APIやデバイスprotocolを置き換えません。" />
-    <meta property="og:url" content="https://ranmaru50.github.io/relink-site/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="RELink — Physical Entity Discovery" />
-    <meta name="twitter:description" content="目の前にあるモノが、何者で何ができるかをWebから発見する。" />
-    <title>RELink — Physical Entity Discovery</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body class="relink-home">
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="RELink ホーム"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>RELink</span></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" aria-label="メインナビゲーション">
-        <a href="#what">What</a><a href="#gap">Why RELink?</a><a href="#lab">Reference Lab</a><a href="#comparison">Comparison</a><a href="#how">How it works</a><a href="#projects">Projects</a><a class="guide-nav-link" href="smart-home.html">Guide ↗</a><a class="language-switch" href="en/index.html">English ↗</a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="home-hero home-shell">
-        <div class="home-eyebrow"><span>PHYSICAL ENTITY DISCOVERY</span><span>L1 REFERENCE LAB · IMPLEMENTED BASELINE</span></div>
-        <div class="home-hero__grid">
-          <div>
-            <p class="home-kicker">WHAT RELINK DOES</p>
-            <h1>目の前にあるモノが、<br /><em>何者で何ができるか</em>を<br />Webから発見する。</h1>
-            <p class="home-lead">RELinkは、物理Entityのための共通の発見経路です。Physical Anchorから現在のEntity Descriptionへ進み、Capabilityと利用可能なInterfaceを人間と機械の両方に示します。</p>
-            <p class="home-boundary">RELinkは新しいIoT通信規格やWeb API規格ではありません。既存のHTTP(S)、WoT、BLE、MQTT、OPC UA、vendor APIなどへ到達するための、Physical Entity側の共通入口です。</p>
-            <div class="home-actions"><a class="home-button primary" href="#lab">実機Reference Labを見る <span>↓</span></a><a class="home-button secondary" href="smart-home.html">実装ガイドを読む <span>↗</span></a></div>
-          </div>
-          <aside class="home-hero__questions" aria-label="RELinkが解く問い">
-            <p>THE DEVICE IS HERE.</p><h2>でもソフトウェアは<br />まだ知りません。</h2>
-            <ul><li><span>01</span>これは何者か</li><li><span>02</span>何ができるか</li><li><span>03</span>現在どこから利用するか</li></ul>
-            <div><strong>RELink</strong><span> makes this discoverable.</span></div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="what" class="home-section home-shell what-section">
-        <div class="home-index">01 / WHAT RELINK ADDS</div>
-        <div class="home-section-head"><div><p class="home-kicker">A COMMON ENTRY POINT</p><h2>URLではなく、<br />その先の<em>意味</em>をそろえる。</h2></div><p>QRやNFCからURLを受け取ること自体は、すでにできます。問題は、そのURLがページ、API、管理画面、WoT TD、またはEntity Descriptionのどれなのかを、Consumerが共通に判断できないことです。</p></div>
-        <div class="home-before-after"><article><small>EXISTING WEB IS ENOUGH FOR</small><strong>Physical object → QR / NFC → URL</strong><p>安定URLとHTTP redirectだけでも、現在のURLへ案内できます。しかしURL先の意味やCapabilityは共通化されません。</p></article><article class="home-before-after__result"><small>RELINK ADDS</small><strong>Physical Anchor → Entity → Capability → Interface</strong><p>物理Anchorから、現在のDescriptionと意味的なCapabilityへ到達する経路を定義します。実行方式は既存技術を利用します。</p></article></div>
-        <div class="discovery-map" aria-label="RELink discovery flow"><div><small>PHYSICAL PRESENCE</small><strong>Physical<br />Entity</strong></div><i>→</i><div><small>STABLE ENTRY</small><strong>Physical<br />Anchor</strong></div><i>→</i><div><small>INDIRECTION</small><strong>Resolver<br /><span>303</span></strong></div><i>→</i><div><small>DESCRIPTION</small><strong>Entity<br />Description</strong></div><i>→</i><div><small>MEANING</small><strong>Capability</strong></div><i>→</i><div><small>EXECUTION</small><strong>Existing<br />Interface</strong></div></div>
-      </section>
-
-      <section id="gap" class="home-section home-shell gap-section">
-        <div class="home-index">02 / THE GAP BETWEEN STRONG TECHNOLOGIES</div>
-        <div class="home-section-head"><div><p class="home-kicker">WHY RELINK?</p><h2>既存技術は強い。<br />課題は、その<em>間</em>にある。</h2></div><p>QRやNFCは物理世界の入口として、BLEは近距離接続として、Web APIやOpenAPIはサービス利用として、OAuthやWebAuthnは認証として優れています。WoT、OPC UA、GS1も、それぞれの領域で強い基盤です。</p></div>
-        <div class="gap-copy-grid"><p>問題は、これらが使えないことではありません。<strong>個別には使えるが、横断的に組み合わせにくい</strong>ことです。物理的な対象を見つけ、何者かを知り、何ができるかを理解し、現在の利用先へ到達するまでを、共通の方法で一気通貫に扱うのはまだ簡単ではありません。</p><p>そのため現状は、専用アプリ、専用SDK、独自UI、ベンダー固有の統合実装が、各技術の隙間を毎回埋める接着剤になっています。RELinkはそれらを置き換えるのではなく、発見・意味の理解・利用経路の提示を共通化する入口を作ります。</p></div>
-        <figure class="gap-figure"><img src="assets/relink-coverage-ja.svg" width="1200" height="690" alt="物理世界から情報サービスへ向かう経路で、QR・NFC、BLE、Web API・OpenAPI、OAuth・WebAuthn、WoT・OPC UA・GS1はそれぞれの領域に強く、RELinkがそれらをつなぐ薄い相互運用層であることを示す図" /><figcaption><span>HOW TO READ THIS</span> 既存技術が弱いのではありません。各技術は個別の問題に強く、RELinkはその間にある共通経路を扱います。</figcaption></figure>
-        <div class="gap-layer"><div><small>ABOVE THE LAYER</small><strong>Human · Web App · AI Agent · Robot · Business Logic</strong></div><div class="gap-layer__center"><small>THIN INTEROPERABILITY LAYER</small><strong>Physical Anchor → Resolver → AR-XML → Capability / Interface</strong></div><div><small>BELOW THE LAYER</small><strong>Physical Entity · Web Service · Legacy Device · Sensor · Passive Object</strong></div></div>
-        <p class="gap-summary">RELink は薄い相互運用層ですが、上下の境界面は広くなります。Web API、BLE、既存の認証技術の上に載りながら、現実世界の対象とソフトウェアの間に共通経路を作ります。専用アプリ依存をただちに無くすものではありませんが、その依存を減らせる可能性を提供します。</p>
-      </section>
-
-      <section id="lab" class="home-section home-shell lab-section">
-        <div class="home-index light">03 / REFERENCE LAB</div>
-        <div class="home-section-head"><div><p class="home-kicker mint">PHYSICAL PATH</p><h2>概念だけでなく、<br /><em>Pico 2 W</em>までつなぐ。</h2></div><p>RELink Pico 2 W Reference Labは、既存のResolver、AR-XML、Web Runtime、Capability API、Gateway、物理デバイスを分離したまま接続する最小L1参照ラボです。</p></div>
-        <div class="lab-proof"><article class="lab-proof__chain"><small>DISCOVERY / DESCRIPTION PLANE</small><div><span>Anchor</span><i>→</i><span>Resolver</span><i>→</i><span>AR-XML</span><i>→</i><strong>Web Runtime</strong></div><p><code>load()</code> はDescriptionの取得・解析・公開です。ロードしただけで機器は動きません。</p></article><article class="lab-proof__chain"><small>EXPLICIT EXECUTION PLANE</small><div><span>Human / Web App</span><i>→</i><span>RuntimeCapability.<wbr />invoke()</span><i>→</i><span>Capability API</span><i>→</i><strong>Pico 2 W</strong></div><p><code>invoke()</code> が明示的に要求されたときだけ、Capability APIを経由して物理Entityへ届きます。</p></article></div>
-        <div class="lab-grid"><article><small>PHYSICAL OUTPUT</small><h3>Onboard LED</h3><p><code>light.setState</code> によるLED ON / OFFを対象にした実機経路。</p></article><article><small>PHYSICAL INPUT</small><h3>RP2350 temperature</h3><p><code>temperature.read</code> による内部温度の読み取り。正確な室温計測を主張するものではありません。</p></article><article><small>IMPLEMENTATION BOUNDARY</small><h3>Not L2 or production security</h3><p>Trust、認証、認可、完全準拠の証明ではありません。明示操作のL1参照経路を扱います。</p></article></div>
-        <a class="home-link light-link" href="https://github.com/ranmaru50/relink-reference-lab" rel="noreferrer">Reference Labの構成・受入範囲を見る <span>↗</span></a>
-      </section>
-
-      <section id="comparison" class="home-section home-shell comparison-section">
-        <div class="home-index">04 / EXISTING TECHNOLOGIES</div>
-        <div class="home-section-head"><div><p class="home-kicker">COMPLEMENT, NOT REPLACEMENT</p><h2>既存技術を置き換えず、<br />物理Entityから<em>つなぐ</em>。</h2></div><p>RELinkの役割は、個々のtransport、API、Thing Description、商品識別子を統一することではありません。物理Entityを起点に、それらへの共通入口を提供することです。</p></div>
-        <div class="comparison-table" role="region" aria-label="既存技術との位置付け" tabindex="0"><table><thead><tr><th>技術</th><th>主に解決するもの</th><th>RELinkとの関係</th></tr></thead><tbody><tr><th>QR / NFC URL</th><td>物理物からURLへの移動</td><td>URL先の意味やCapabilityは共通化しない</td></tr><tr><th>GS1</th><td>商品・物流対象の識別</td><td>operational Capabilityの発見が主目的ではない</td></tr><tr><th>WoT TD</th><td>Thingのinteraction記述</td><td>Physical Anchorから現在のTDへ到達する経路とは別の役割</td></tr><tr><th>OpenAPI</th><td>個別Web APIの操作・データ記述</td><td>Physical EntityやAnchorを扱わない</td></tr><tr><th>MQTT / OPC UA / BLE</th><td>device messaging・産業・近接通信</td><td>Capabilityを実行するInterfaceになり得る</td></tr><tr class="comparison-table__focus"><th>RELink</th><td>Physical EntityからCapabilityへの共通解決経路</td><td>実際のAPI・transportは既存技術を利用可能</td></tr></tbody></table></div>
-        <p class="home-note"><span>EXAMPLE</span> 同じ <code>light.setState</code> Capabilityが、HTTPS POST、WoT TD、BLE、vendor-specific adapterという複数Interfaceを持てます。現在のWeb Runtimeの中心はHTTP(S)ですが、これはRuntime実装の境界であり、RELink仕様全体の制限ではありません。</p>
-      </section>
-
-      <section id="who" class="home-section home-shell audience-section">
-        <div class="home-index">05 / WHEN RELINK HELPS</div>
-        <div class="home-section-head"><div><p class="home-kicker">USE IT WHEN DISCOVERY MATTERS</p><h2>単純なAPIより、<br />Entityの<em>発見</em>が必要なとき。</h2></div><p>1台のdevice、1つのapplication、既知のAPIだけで完結するなら、REST APIを直接使う方が簡単です。RELinkはそこに余分な層を足すためのものではありません。</p></div>
-        <div class="audience-grid"><article><small>APPLICATION / WEB</small><h3>事前知識のないEntityを扱う</h3><p>個別APIをあらかじめ組み込まず、Capabilityを見つけて利用したい開発者。</p></article><article><small>DEVICE / PRODUCT</small><h3>既存実装を捨てずに入口を足す</h3><p>API、SDK、WoT、BLE、MQTTなどを維持したまま、Physical AnchorとDiscoveryを追加したいメーカー。</p></article><article><small>SYSTEM INTEGRATION</small><h3>複数ベンダーを意味で統合する</h3><p>通信方式や製品差を越えて、EntityとCapability単位で接続したい人。</p></article><article><small>AGENT / AUTOMATION</small><h3>機械可読な操作候補を得る</h3><p>現実空間のEntityが何をできるかを取得し、Application側の方針で明示実行したい開発者。</p></article></div>
-      </section>
-
-      <section id="how" class="home-section home-shell how-section">
-        <div class="home-index light">06 / HOW IT WORKS</div>
-        <div class="home-section-head"><div><p class="home-kicker mint">SMALL, SEPARATE RESPONSIBILITIES</p><h2>発見と実行を、<br />同じものにしない。</h2></div><p>最小のWeb-native baselineは、Physical Anchor、UUID、Resolver、HTTPS、Entity Descriptionです。Resolverは小さく、Interfaceの呼び出しには関与しません。</p></div>
-        <div class="how-flow"><div class="how-row"><span>01</span><div><small>STABLE PHYSICAL REFERENCE</small><strong>Physical Anchor / UUID</strong></div><p>QRやNFCなどに置ける、Entityへの安定した物理入口。</p></div><div class="how-row"><span>02</span><div><small>DNS-LIKE INDIRECTION</small><strong>Resolver → 303 See Other</strong></div><p>UUIDを現在のEntity Description Locationへ解決するだけ。AR-XMLを解析せず、Capabilityを実行しません。</p></div><div class="how-row"><span>03</span><div><small>ENTITY INTERFACE DESCRIPTION</small><strong>AR-XML</strong></div><p>Entity、Capability、Input Contract、Result Contract、Interfaceを機械可読に記述します。</p></div><div class="how-row"><span>04</span><div><small>RUNTIME + APPLICATION</small><strong>Discover, then explicitly invoke</strong></div><p>Web RuntimeはCapabilityを公開し、HumanまたはApplicationが明示要求した場合だけInterfaceを呼び出します。</p></div></div>
-        <div class="principles-strip"><span>Entity ≠ Location</span><span>Capability ≠ Interface</span><span>Description ≠ Execution</span><span>Resolution ≠ Authentication</span></div>
-      </section>
-
-      <section class="home-section home-shell implementation-section">
-        <div class="home-index">07 / CURRENT BASELINE</div>
-        <div class="home-section-head"><div><p class="home-kicker">WHAT EXISTS TODAY</p><h2>仕様の全体ではなく、<br />現在の<em>実装範囲</em>を示す。</h2></div><p>Capabilityの概念とRuntimeが実際に対応しているInterfaceは同じ範囲ではありません。以下は公開リポジトリで確認できる現行baselineです。</p></div>
-        <div class="status-grid"><article><span class="status-pill done">IMPLEMENTED</span><h3>Resolver Core 0.1 / L1</h3><p>UUIDからHTTPS Description LocationへのResolver経路とReference Resolver。</p></article><article><span class="status-pill done">IMPLEMENTED</span><h3>Web Runtime 0.1.0</h3><p>Browser向けのAR-XML Draft 4 load / parse / validate / explicit HTTP invocation。</p></article><article><span class="status-pill done">OPERATIONAL</span><h3>Testbed</h3><p>RuntimeとProtocol componentを独立して検証する決定論的なfixture・scenario環境。</p></article><article><span class="status-pill lab">REFERENCE LAB</span><h3>Pico 2 W L1 path</h3><p>Resolver-mediated loading、Capability API、LEDと内部温度の参照経路。</p></article><article><span class="status-pill draft">DRAFT / STABILIZING</span><h3>AR-XML Core 0.1 Draft 4</h3><p>Entity Interface Description Language。UI markupではありません。</p></article><article><span class="status-pill next">NEXT</span><h3>Trust / L2</h3><p>Resolution authenticity、Trust、より広い統合・物理検証はこれからです。</p></article></div>
-        <p class="implementation-boundary"><span>BOUNDARY</span> Reference Labとrepresentative browser testsは、L2 security、production authorization、完全準拠、全環境での互換性を主張しません。</p>
-      </section>
-
-      <section id="projects" class="home-section home-shell projects-section">
-        <div class="home-index">08 / SPECIFICATIONS &amp; IMPLEMENTATIONS</div>
-        <div class="home-section-head"><div><p class="home-kicker">READ THE ACTUAL WORK</p><h2>概念から、<br />公開実装と仕様へ。</h2></div><p>RELinkは実験的なアーキテクチャです。仕様、Runtime、Resolver、Testbed、Reference Labを別々に公開し、責務と検証範囲を追えるようにしています。</p></div>
-        <div class="project-links"><a href="https://github.com/ranmaru50/relink-reference-lab" rel="noreferrer"><span>01 / PHYSICAL REFERENCE</span><strong>RELink Pico 2 W Reference Lab</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-resolver" rel="noreferrer"><span>02 / RESOLUTION</span><strong>RELink Resolver Core &amp; Reference Resolver</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-web-runtime" rel="noreferrer"><span>03 / BROWSER RUNTIME</span><strong>RELink Web Runtime 0.1.0</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-testbed" rel="noreferrer"><span>04 / VERIFICATION</span><strong>RELink Testbed</strong><b>↗</b></a><a href="https://github.com/ranmaru50/relink-web-runtime/blob/main/docs/specs/arxml-core-0.1-draft4.md" rel="noreferrer"><span>05 / SPECIFICATION</span><strong>AR-XML Core 0.1 Draft 4</strong><b>↗</b></a><a href="smart-home.html"><span>06 / TECHNICAL GUIDE</span><strong>照明と室温で学ぶRELink</strong><b>↗</b></a></div>
-      </section>
-
-      <section id="vision" class="vision-section home-shell"><div><p class="home-kicker mint">VISION, KEPT SMALL</p><h2>Webを置き換えない。<br />物理Entityが、<em>参加できる</em>ようにする。</h2></div><p>RELinkの将来像は、Web APIs、WoT、GS1、OPC UA、AAS、BLE、vendor systemsを一つに置き換えることではありません。異なるecosystemへ、Physical Entityを中心に到達できるようにすることです。</p><blockquote>ARのためにWebを作り直さない。<br />Webの上に現実空間を参加させる。</blockquote></section>
-    </main>
-
-    <footer class="site-footer home-footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>RELink</span></a><p>Physical Entity Discovery / Experimental architecture</p><a href="https://github.com/ranmaru50" rel="noreferrer">GitHub ↗</a></footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | 実物から、使い方まで。</title>
+<meta name="description" content="RELinkは、機器の識別子から最新の機器記述と機能を見つける仕組みです。Pico 2 Wの実機デモと、署名を確かめるL2プレビューを公開しています。">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | 実物から、使い方まで。">
+<meta property="og:description" content="RELinkは、機器の識別子から最新の機器記述と機能を見つける仕組みです。Pico 2 Wの実機デモと、署名を確かめるL2プレビューを公開しています。">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | 実物から、使い方まで。">
+<meta name="twitter:description" content="RELinkは、機器の識別子から最新の機器記述と機能を見つける仕組みです。Pico 2 Wの実機デモと、署名を確かめるL2プレビューを公開しています。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+<a href="./" aria-current="page">概要</a>
+<a href="smart-home.html">技術ガイド</a>
+<a href="en/" hreflang="en" lang="en">English</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<section id="what" class="wrap hero">
+<div class="hero-copy">
+<p class="eyebrow">REAL ENTITY LINK / PROJECT OVERVIEW</p>
+<h1>実物から、<br>使い方まで。</h1>
+<p class="lead">機器のQRコードやIDを起点に、その機器が何で、何ができて、どのAPIを使えばいいかを見つける。RELinkは、機器とアプリをつなぐための発見の仕組みです。</p><div class="actions"><a class="button" href="#lab">デモを選ぶ <span aria-hidden="true">↓</span></a><a class="button alt" href="smart-home.html">技術ガイドを読む <span aria-hidden="true">↗</span></a></div></div>
+<figure class="flow" id="how"><figcaption><span>実機デモの参照経路</span><span>L1</span></figcaption>
+<ol>
+<li><span class="node-no">01</span><div><strong>機器のID</strong><small>Anchor / UUID</small></div>
+</li>
+<li><span class="node-no">02</span><div><strong>記述の場所を引く</strong><small>Resolver L1 · HTTP 303</small></div>
+</li>
+<li><span class="node-no">03</span><div><strong>使える機能を読む</strong><small>AR-XML · Web Runtime</small></div>
+</li>
+<li><span class="node-no">04</span><div><strong>必要なときだけ呼ぶ</strong><small>明示的なアプリ操作</small></div>
+</li></ol>
+</figure>
+</section><aside class="strip"><div class="wrap">
+<p>L1：実機で試せる</p>
+<p>L2：読み取り専用プレビュー</p>
+<p>AR-XML：0.1 Draft 5</p></div></aside>
+<section id="lab" class="section"><div class="wrap"><div class="section-head">
+<p class="index">01 / DEMOS</p>
+<h2>まず、公開デモで確かめる</h2>
+<p>機器を使う流れと、署名付きの解決結果を検証する流れは、別のデモで試せます。</p></div><div class="cards">
+<article class="card">
+<p class="tag">実機 / L1</p>
+<h3>Pico 2 W の温度を読む</h3>
+<p>機器IDから記述をたどり、Web Runtimeで機能を選んで明示的に呼び出します。測るのは基板内のチップ温度で、室温ではありません。</p><a href="https://lab.lunasystem.work/">実機ラボを開く <span aria-hidden="true">↗</span></a>
+</article>
+<article class="card">
+<p class="tag draft">プレビュー / L2</p>
+<h3>署名付きの解決情報を検証する</h3>
+<p>独立して設定した信頼情報を使い、Resolverの署名付きデータを検証します。機器の操作やAR-XMLの取得は行いません。</p><a href="https://lab.lunasystem.work/l2.html">L2検証デモを開く <span aria-hidden="true">↗</span></a>
+</article></div></div>
+</section>
+<section id="projects" class="section"><div class="wrap"><div class="section-head">
+<p class="index">02 / STATUS</p>
+<h2>どこまで使えるか</h2>
+<p>公開版とドラフトを区別して掲載しています。デモの成功は、本番向けの認可や仕様への完全準拠を示すものではありません。</p></div>
+<table class="map">
+<thead>
+<tr><th scope="col">構成要素</th><th scope="col">公開・検証されている範囲</th><th scope="col">参照先</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Resolver L1</th><td>Core 0.1。UUIDを現在の記述URLへ解決。実機デモで利用。</td><td><a href="https://github.com/ranmaru50/relink-resolver">実装と仕様 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Resolver L2</th><td>0.1ドラフト。v0.1.0-alpha.1で署名付き解決を試験公開。</td><td><a href="https://github.com/ranmaru50/relink-resolver/releases/tag/v0.1.0-alpha.1">αリリース <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">AR-XML / Runtime</th><td>AR-XML Core 0.1 Draft 5。Web Runtime v0.3.0で、機能の発見と明示的な呼び出しを実装。</td><td><a href="https://github.com/ranmaru50/relink-web-runtime/releases/tag/v0.3.0">Runtime v0.3.0 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Reference Lab</th><td>v0.3.0。L1 / Draft 5の実機経路と、別画面のL2プレビュー。</td><td><a href="https://github.com/ranmaru50/relink-reference-lab/releases/tag/v0.3.0">Lab v0.3.0 <span aria-hidden="true">↗</span></a></td></tr>
+<tr><th scope="row">Testbed</th><td>独立した検証リポジトリ。L1と、別カタログのL2ドラフトを検査。</td><td><a href="https://github.com/ranmaru50/relink-testbed">検証リポジトリ <span aria-hidden="true">↗</span></a></td></tr>
+</tbody></table></div>
+</section>
+<section id="comparison" class="section"><div class="wrap"><span id="gap" class="alias" aria-hidden="true"></span><span id="who" class="alias" aria-hidden="true"></span><span id="vision" class="alias" aria-hidden="true"></span><div class="section-head">
+<p class="index">03 / BOUNDARIES</p>
+<h2>RELinkが担当すること、しないこと</h2></div><div class="questions">
+<details><summary>URLだけでは何が足りない？</summary>
+<p>URLは取得先を指しますが、その場所が変わることもあります。RELinkは機器の識別子と現在の記述URLを分け、アプリが機能の意味と呼び出し方を記述から読めるようにします。</p>
+</details>
+<details><summary>既存のIoT方式やWeb APIを置き換える？</summary>
+<p>置き換えません。RELinkは機器側から見た発見の入口です。実際の通信や操作には、既存のWeb APIや対応するプロトコルを使います。</p>
+</details>
+<details><summary>署名が通れば機器を操作できる？</summary>
+<p>できません。L2が検証するのは解決情報です。機器そのものの認証、記述内容の妥当性、APIの操作権限はそれぞれ別です。</p>
+</details></div></div>
+</section>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · 公開仕様と参照実装</p><a href="https://github.com/ranmaru50/relink-site">サイトのソース <span aria-hidden="true">↗</span></a></footer>
+</body>
 </html>
