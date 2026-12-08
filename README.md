@@ -8,11 +8,13 @@ RELink（Real Entity Link）の公式紹介サイト。機器IDから現在の�
 
 ## Guides and samples
 
+- Browser demo: [日本語](demo.html) / [English](en/demo.html). Read the same AR-XML inline without downloading it; then optionally request the bundled mock JSON. The demo uses the [pinned, same-origin Web Runtime release](assets/vendor/README.md). No Resolver, external endpoint, or device is contacted.
+
 - Applications: [日本語](applications.html) / [English](en/applications.html), with a read-only meeting-room AR-XML and JSON fixture.
 - Service providers: [日本語](providers.html) / [English](en/providers.html), with an onboarding and change checklist.
 - AI engineers: [日本語](ai.html) / [English](en/ai.html), with a local Python example for missing targets, stale observations, and denied reads.
 
-The room, hotel, and logistics examples use illustrative data; they do not represent live deployments. The public site does not execute them or serve a live device API. See the [Reference Lab repository](https://github.com/ranmaru50/relink-reference-lab/tree/v0.3.0) for the Pico 2 W reference setup.
+The room, hotel, and logistics examples use illustrative data; they do not represent live deployments. The public demos only read fixtures or show fixed sample responses. They do not serve a live device API or use an AI service. See the [Reference Lab repository](https://github.com/ranmaru50/relink-reference-lab/tree/v0.3.0) for the Pico 2 W reference setup.
 
 ## Implementation status
 
