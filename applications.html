@@ -30,14 +30,27 @@
 </nav></div></header>
 <main id="main" tabindex="-1">
 <div class="wrap guide-hero"><p class="eyebrow">RELINK / GUIDE 01 · アプリケーションエンジニア</p><h1>会議室の設備をアプリに組み込む</h1><p class="lead">アプリが接続先を直接持つ代わりに、設備の記述から状態読み取り機能を見つける例です。</p></div><div class="wrap guide-grid"><nav class="toc" aria-label="このガイドの内容"><strong>このガイドの内容</strong><ol><li><a href="#flow">どこまでをアプリが担当するか <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#example">読み取り専用のサンプルを動かす <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#operations">再利用・初期作業・運用 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li></ol><p><a href="./#guides">読者別ガイド一覧 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></nav><div><section id="flow" class="guide-card"><p class="index">01 / FLOW</p><h2>どこまでをアプリが担当するか</h2><p>部屋のID → 部屋の設備リスト → 個別のプロジェクター → 状態を読む</p><p>部屋と各設備には別のIDを持たせます。部屋から設備への対応表はこの構成例の設計で、RELinkが全ての施設に共通の設備台帳を提供するわけではありません。サンプルは状態の読み取り部分だけを再現します。</p></section>
-<section id="example" class="guide-card"><p class="index">02 / EXAMPLE</p><h2>読み取り専用のサンプルを動かす</h2><p><a href="examples/meeting-room.arxml">AR-XMLの例 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="examples/projector-status.json">模擬応答JSON <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-web-runtime/releases/tag/v0.3.0">Runtime v0.3.0の配布ページ <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p><ol class="steps howto"><li>サイトのリポジトリを取得し、配布ページの <code>relink-web-runtime.js</code> をハッシュ照合して <code>examples/</code> に置きます。</li><li>ルートで <code>python3 -m http.server 8080 --bind 127.0.0.1</code> を実行し、ブラウザで <code>http://127.0.0.1:8080/examples/</code> を開きます。</li><li>そのローカルページの開発者コンソールで下のコードを実行します。取得するのは同じサーバー上の模擬JSONだけです。</li></ol><pre tabindex="0"><code>const { ARRuntime } = await import(&quot;./relink-web-runtime.js&quot;);
-const doc = await new ARRuntime().load(
+<section id="example" class="guide-card"><p class="index">02 / EXAMPLE</p><h2>読み取り専用のサンプルを動かす</h2><p><a href="examples/meeting-room.arxml">AR-XMLの例 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="examples/projector-status.json">模擬応答JSON <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-web-runtime/releases/tag/v0.3.0">Runtime v0.3.0の配布ページ <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p><ol class="steps howto"><li>サイトのリポジトリを取得し、配布ページの <code>relink-web-runtime.js</code> をハッシュ照合して <code>examples/</code> に置きます。</li><li>ルートで <code>python3 -m http.server 8080 --bind 127.0.0.1</code> を実行し、ブラウザで <code>http://127.0.0.1:8080/examples/</code> を開きます。</li><li>そのローカルページの開発者コンソールで下のコードを実行します。取得するのは同じサーバー上の模擬JSONだけです。</li></ol><pre tabindex="0"><code>const { ARRuntime, InMemorySemanticRegistry } =
+  await import(&quot;./relink-web-runtime.js&quot;);
+const contract = {
+  identifier: &quot;https://example.org/contracts/projector/read-status/1&quot;,
+  invocation: {
+    result: {
+      outputs: [{ name: &quot;state&quot;, type: &quot;string&quot; }],
+      representations: [{ mediaType: &quot;application/json&quot; }]
+    }
+  }
+};
+const runtime = new ARRuntime({
+  semanticRegistry: new InMemorySemanticRegistry([contract])
+});
+const doc = await runtime.load(
   new URL(&quot;./meeting-room.arxml&quot;, location.href).href
 );
 const projector = doc.getCapability(&quot;projector-status&quot;);
 if (!projector) throw new Error(&quot;Projector status is not described&quot;);
 const result = await projector.invoke({}, { accept: &quot;application/json&quot; });
-console.log(result);</code></pre><p>結果の状態は <code>standby</code>。実機の操作はありません。</p></section>
+console.log(result);</code></pre><p>結果の <code>values.state</code> は <code>standby</code> です。サンプル内では読み取り機能の契約を、記述から取り込むのではなくアプリ側で明示的に登録します。契約が解決できない場合は呼び出さず、実機も操作しません。</p></section>
 <section id="operations" class="guide-card"><p class="index">03 / OPERATIONS</p><h2>再利用・初期作業・運用</h2><ol class="steps howto"><li>再利用：既存の状態取得APIと画面。</li><li>初期：記述と設備リストを用意し、認証・通信・エラー表示を確認する。取得失敗は「状態不明」とし、停止中とは扱わない。</li><li>運用：交換時に機器の参照を更新し、状態の意味と応答形式が契約どおりか再テストする。</li></ol><p><a href="https://github.com/ranmaru50/relink-web-runtime/blob/v0.3.0/docs/api.ja.md">Runtime APIの詳細 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section></div></div>
 </main>
 <footer class="wrap footer-row">
