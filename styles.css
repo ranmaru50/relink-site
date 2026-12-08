@@ -88,3 +88,15 @@ pre code{overflow-wrap:normal}
 .steps li+li{margin-top:.38rem}
 .howto{max-width:54rem;padding:1rem 1.25rem 1rem 2.5rem;background:#fcf9f0;border:1px solid var(--rule)}
 .note{max-width:54rem;margin-top:1rem;color:var(--muted);font-size:.95rem}
+.role-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.comparison{border:1px solid var(--rule);background:#fcf9f0}
+.comparison figcaption{padding:.7rem 1rem;border-bottom:1px solid var(--rule);font-weight:700}
+.lane{padding:1rem;display:grid;gap:.55rem;border-bottom:1px solid var(--rule)}
+.lane:last-child{border-bottom:0;background:#e8eee4}
+.lane ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;list-style:none;padding:0}
+.lane li{position:relative;border:1px solid var(--rule);padding:.5rem .65rem;background:#fcf9f0;font-weight:650}
+.lane li:not(:last-child)::after{content:"";position:absolute;top:50%;left:calc(100% + .46rem);height:.43rem;width:.43rem;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:translateY(-50%) rotate(45deg)}
+.lane p{color:var(--muted);font-size:.92rem}
+.guide-card ol+p,.guide-card p+ol,.guide-card pre+ol,.toc ol+p{margin-top:.8rem}
+@media(max-width:760px){.role-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:530px){.lane ol{grid-template-columns:minmax(0,1fr);gap:1.1rem}.lane li:not(:last-child)::after{left:1rem;top:calc(100% + .35rem);transform:rotate(135deg)}}

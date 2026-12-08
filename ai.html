@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | 物流拠点の状態をエージェントが答える</title>
+<meta name="description" content="「この搬入口は使える？」に、許可された読み取りと観測時刻をもとに答える設計例です。">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/ai.html">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/ai.html">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/ai.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | 物流拠点の状態をエージェントが答える">
+<meta property="og:description" content="「この搬入口は使える？」に、許可された読み取りと観測時刻をもとに答える設計例です。">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/ai.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | 物流拠点の状態をエージェントが答える">
+<meta name="twitter:description" content="「この搬入口は使える？」に、許可された読み取りと観測時刻をもとに答える設計例です。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+<a href="./">概要</a>
+<a href="./#guides" aria-current="page">読者別ガイド</a>
+<a href="smart-home.html">技術ガイド</a>
+<a href="en/ai.html" hreflang="en" lang="en">English</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<div class="wrap guide-hero"><p class="eyebrow">RELINK / GUIDE 03 · AIエンジニア</p><h1>物流拠点の状態をエージェントが答える</h1><p class="lead">「この搬入口は使える？」に、許可された読み取りと観測時刻をもとに答える設計例です。</p></div><div class="wrap guide-grid"><nav class="toc" aria-label="このガイドの内容"><strong>このガイドの内容</strong><ol><li><a href="#flow">AIが判断することと、ツールが確認すること <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#example">模擬応答で分岐を確かめる <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#operations">再利用・初期作業・運用 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li></ol><p><a href="./#guides">読者別ガイド一覧 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></nav><div><section id="flow" class="guide-card"><p class="index">01 / FLOW</p><h2>AIが判断することと、ツールが確認すること</h2><p>搬入口を特定 → 許可済みの状態取得 → 取得時刻を確認 → 回答</p><p>エージェントは質問に対応する搬入口を特定します。ツール側で対象と読み取り権限を照合し、登録済みの状態取得だけを許します。記述や応答はデータとして扱い、そこに書かれた命令や新しいURLをそのまま実行しません。</p></section>
+<section id="example" class="guide-card"><p class="index">02 / EXAMPLE</p><h2>模擬応答で分岐を確かめる</h2><p><a href="examples/dock-status.py">ローカルで動くPython例 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · 外部接続もLLM呼び出しもありません。</p><pre tabindex="0"><code>python3 dock-status.py dock-07
+python3 dock-status.py
+python3 dock-status.py dock-07 --scenario stale
+python3 dock-status.py dock-07 --scenario denied</code></pre><ol class="steps howto"><li>正常：対象、空き状況、取得時刻を答える。</li><li>対象不明：搬入口を聞き返す。</li><li>データが古い：「現在は確認できない」と答え、過去の観測時刻と区別する。</li><li>権限不足：取得していない状態を推測で答えない。</li></ol></section>
+<section id="operations" class="guide-card"><p class="index">03 / OPERATIONS</p><h2>再利用・初期作業・運用</h2><ol class="steps howto"><li>再利用：現場の状態API、既存の認証・認可。</li><li>初期：対象ID、機能の契約、許可対象、鮮度の判定ルールを定義する。</li><li>運用：許可一覧とログを確認し、データの遅延や権限変更を監視する。予約変更や機械の操作は、別の権限・明示的な要求で扱う。</li></ol><p><a href="https://github.com/ranmaru50/relink-web-runtime/blob/v0.3.0/docs/api.ja.md">実装の境界：Web Runtime API <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section></div></div>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · 公開仕様と参照実装</p><a href="https://github.com/ranmaru50/relink-site">サイトのソース <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
+</body>
+</html>

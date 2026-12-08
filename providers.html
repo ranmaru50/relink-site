@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | ホテルの既存サービスを案内する</title>
+<meta name="description" content="既存の受付を置き換えず、客室を起点に使えるサービスを見つける設計例です。">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/providers.html">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/providers.html">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/providers.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | ホテルの既存サービスを案内する">
+<meta property="og:description" content="既存の受付を置き換えず、客室を起点に使えるサービスを見つける設計例です。">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/providers.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | ホテルの既存サービスを案内する">
+<meta name="twitter:description" content="既存の受付を置き換えず、客室を起点に使えるサービスを見つける設計例です。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+<a href="./">概要</a>
+<a href="./#guides" aria-current="page">読者別ガイド</a>
+<a href="smart-home.html">技術ガイド</a>
+<a href="en/providers.html" hreflang="en" lang="en">English</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<div class="wrap guide-hero"><p class="eyebrow">RELINK / GUIDE 02 · サービス提供者</p><h1>ホテルの既存サービスを案内する</h1><p class="lead">既存の受付を置き換えず、客室を起点に使えるサービスを見つける設計例です。</p></div><div class="wrap guide-grid"><nav class="toc" aria-label="このガイドの内容"><strong>このガイドの内容</strong><ol><li><a href="#flow">清掃依頼を例に <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#checklist">1室で試すチェックリスト <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#operations">再利用・初期作業・運用 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li></ol><p><a href="./#guides">読者別ガイド一覧 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></nav><div><section id="flow" class="guide-card"><p class="index">01 / FLOW</p><h2>清掃依頼を例に</h2><p>客室のID → 提供サービスの記述 → 既存の受付 → 施設側の受付判断</p><p>客室のQRから、清掃や貸出品の受付先を案内します。誰でも読める記述に宿泊者情報や予約番号を含めず、本人確認、受付時間、依頼の確定は既存サービスで扱います。これは運用の設計例で、ホテル製品の実演ではありません。</p></section>
+<section id="checklist" class="guide-card"><p class="index">02 / CHECKLIST</p><h2>1室で試すチェックリスト</h2><ol class="steps howto"><li>代表1室・1サービスを選ぶ。客室のID、案内先、運用担当を決める。</li><li>受付先への接続や認証を試す。客室のIDを知っているだけでは依頼を登録できないことを確認する。</li><li>記述を配信し、場所が変わる運用ならResolverに登録する。</li><li>窓口を移したときは、受付URLなら記述、記述の配信URLならResolverの登録を更新する。変更後に案内と認可を確認し、旧設定に戻せるようにする。</li></ol></section>
+<section id="operations" class="guide-card"><p class="index">03 / OPERATIONS</p><h2>再利用・初期作業・運用</h2><ol class="steps howto"><li>再利用：既存受付、本人確認、業務ルール。</li><li>初期：IDの設計とサービス記述、別サービスとの接続・権限の確認。</li><li>運用：窓口変更、記述・登録の更新、権限の棚卸し。署名付き解決のL2はドラフトで、宿泊者の受付認可には使わない。</li></ol><p><a href="https://github.com/ranmaru50/relink-resolver/blob/main/docs/specs/resolver-core-0.1.ja.md">Resolver L1の仕様 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/integrated-setup.ja.md">自環境で構築する <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section></div></div>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · 公開仕様と参照実装</p><a href="https://github.com/ranmaru50/relink-site">サイトのソース <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | Integrate meeting-room equipment</title>
+<meta name="description" content="Discover a read-only status capability from a description instead of hard-coding the device endpoint.">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/en/applications.html">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/applications.html">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/applications.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | Integrate meeting-room equipment">
+<meta property="og:description" content="Discover a read-only status capability from a description instead of hard-coding the device endpoint.">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/en/applications.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | Integrate meeting-room equipment">
+<meta name="twitter:description" content="Discover a read-only status capability from a description instead of hard-coding the device endpoint.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="../favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="./">Overview</a>
+<a href="./#guides" aria-current="page">Role guides</a>
+<a href="smart-home.html">Technical guide</a>
+<a href="../applications.html" hreflang="ja" lang="ja">日本語</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<div class="wrap guide-hero"><p class="eyebrow">RELINK / GUIDE 01 · Application engineers</p><h1>Integrate meeting-room equipment</h1><p class="lead">Discover a read-only status capability from a description instead of hard-coding the device endpoint.</p></div><div class="wrap guide-grid"><nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#flow">What the application does <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#example">Run the read-only example <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#operations">Reuse, setup, and maintenance <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li></ol><p><a href="./#guides">All role guides <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></nav><div><section id="flow" class="guide-card"><p class="index">01 / FLOW</p><h2>What the application does</h2><p>Room ID → room equipment list → individual projector → read status</p><p>Keep room and equipment identities separate. The room-to-equipment list is part of this application’s design; RELink does not supply a universal inventory. The sample demonstrates only the status read.</p></section>
+<section id="example" class="guide-card"><p class="index">02 / EXAMPLE</p><h2>Run the read-only example</h2><p><a href="../examples/meeting-room.arxml">AR-XML example <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="../examples/projector-status.json">Simulated JSON response <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-web-runtime/releases/tag/v0.3.0">Runtime v0.3.0 release <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p><ol class="steps howto"><li>Get the site repository. Verify the hash of <code>relink-web-runtime.js</code> from the release, then put it in <code>examples/</code>.</li><li>Run <code>python3 -m http.server 8080 --bind 127.0.0.1</code> at the repository root. Open <code>http://127.0.0.1:8080/examples/</code>.</li><li>Run the code below in the developer console of that local page. It reads only the simulated JSON on the same server.</li></ol><pre tabindex="0"><code>const { ARRuntime } = await import(&quot;./relink-web-runtime.js&quot;);
+const doc = await new ARRuntime().load(
+  new URL(&quot;./meeting-room.arxml&quot;, location.href).href
+);
+const projector = doc.getCapability(&quot;projector-status&quot;);
+if (!projector) throw new Error(&quot;Projector status is not described&quot;);
+const result = await projector.invoke({}, { accept: &quot;application/json&quot; });
+console.log(result);</code></pre><p>The reported state is <code>standby</code>. No real device is operated.</p></section>
+<section id="operations" class="guide-card"><p class="index">03 / OPERATIONS</p><h2>Reuse, setup, and maintenance</h2><ol class="steps howto"><li>Reuse the status API and user interface.</li><li>Prepare descriptions and the equipment list. Test authentication, connectivity, and failure display. A failed read is unknown, not offline.</li><li>Update device references after replacement and retest the meaning and format of the response.</li></ol><p><a href="https://github.com/ranmaru50/relink-web-runtime/blob/v0.3.0/docs/api.md">Runtime API reference <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section></div></div>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · Public specs and reference implementations</p><a href="https://github.com/ranmaru50/relink-site">Site source <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
+</body>
+</html>
