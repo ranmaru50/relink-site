@@ -28,6 +28,7 @@ small{font-size:.85rem}
 .lead{font-size:clamp(.99rem,1.7vw,1.14rem);color:var(--muted);max-width:47rem}
 .actions{gap:.65rem;margin-top:1.4rem}
 .button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.1rem;background:var(--ink);color:white;text-decoration:none;padding:.74rem .92rem;border:1px solid var(--ink);font-weight:730}
+.arrow{display:inline-block;width:.84em;height:.84em;vertical-align:-.09em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .button:hover{background:var(--accent);border-color:var(--accent);color:white}
 .button.alt{background:transparent;color:var(--ink)}
 .button.alt:hover{color:var(--accent);border-color:var(--accent)}
@@ -45,7 +46,7 @@ small{font-size:.85rem}
 .section{padding-block:clamp(2rem,5vw,4.25rem);border-bottom:1px solid var(--rule)}
 .section-head{max-width:52rem;margin:0 0 1.35rem}
 .section h2,.guide-card h2{font-size:clamp(1.48rem,3.2vw,2.65rem);line-height:1.28;letter-spacing:-.035em;margin:.24rem 0 .5rem}
-.section-head p,.card p,.guide-card p,.map td{color:var(--muted)}
+.section-head p:not(.index),.card p,.guide-card p,.map td{color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .card{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start;padding:clamp(.95rem,2vw,1.35rem);border:1px solid var(--rule);background:#fcf9f0;min-width:0}
 .card h3{font-size:1.21rem;line-height:1.35}
