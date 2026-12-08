@@ -1,14 +1,14 @@
 # RELink Site
 
-RELink（Real Entity Link）の公式紹介サイト。機器IDから現在の記述・利用可能な機能を発見する仕組みと、公開デモ・実装の現状を紹介します。
+RELink（Real Entity Link）の公式紹介サイト。機器IDから現在の記述・利用可能な機能を発見する仕組みと、用途、導入前後の違い、参照実装の現状を紹介します。
 
 - [日本語トップ](https://ranmaru50.github.io/relink-site/) / [English overview](https://ranmaru50.github.io/relink-site/en/)
 - [日本語技術ガイド](https://ranmaru50.github.io/relink-site/smart-home.html) / [English guide](https://ranmaru50.github.io/relink-site/en/smart-home.html)
-- [Reference Lab（L1 / Pico 2 W）](https://lab.lunasystem.work/) / [読み取り専用L2プレビュー](https://lab.lunasystem.work/l2.html)
+- [Reference Lab（L1 / Pico 2 W）](https://github.com/ranmaru50/relink-reference-lab/tree/v0.3.0) / [自環境へのセットアップ](https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/integrated-setup.ja.md)
 
 ## Implementation status
 
-Resolver Core 0.1 L1 is used by the live Pico 2 W demo. Resolver L2 remains a 0.1 draft with an alpha implementation at v0.1.0-alpha.1. Web Runtime v0.3.0 implements AR-XML Core 0.1 Draft 5 and explicit capability invocation. Reference Lab v0.3.0 combines the L1/Draft 5 path with a separate L2 preview that does not load AR-XML or operate the device. The independent Testbed maintains separate coverage for L1 and the L2 draft. These implementations do not establish full conformance or production authorization.
+Resolver Core 0.1 L1 is used by the Pico 2 W reference implementation. Resolver L2 remains a 0.1 draft with an alpha implementation at v0.1.0-alpha.1. Web Runtime v0.3.0 implements AR-XML Core 0.1 Draft 5 and explicit capability invocation. Reference Lab v0.3.0 combines the L1/Draft 5 path with a separate L2 preview that does not load AR-XML or operate the device. The independent Testbed maintains separate coverage for L1 and the L2 draft. These implementations do not establish full conformance or production authorization.
 
 ## Local preview and deployment
 
@@ -25,4 +25,4 @@ Open <http://localhost:8080/>. Check the overview and guide in both languages, p
 - Keep Japanese and English content in sync. Preserve the existing page URLs and legacy fragments; these URLs may be bookmarked.
 - `favicon.svg` is the canonical icon, shared by all pages and used in the masthead. Keep it unchanged.
 - `styles.css` is the shared layout and styling. The site has no runtime JavaScript, external fonts, or third-party assets.
-- Verify status changes against the [Resolver](https://github.com/ranmaru50/relink-resolver), [Web Runtime](https://github.com/ranmaru50/relink-web-runtime), [Reference Lab](https://github.com/ranmaru50/relink-reference-lab) and [Testbed](https://github.com/ranmaru50/relink-testbed). Distinguish releases from drafts, and signed resolution from permission to operate a device.
+- Verify status changes against the [Resolver](https://github.com/ranmaru50/relink-resolver), [Web Runtime](https://github.com/ranmaru50/relink-web-runtime), [Reference Lab](https://github.com/ranmaru50/relink-reference-lab) and [Testbed](https://github.com/ranmaru50/relink-testbed). Distinguish releases from drafts, and signed resolution from permission to operate a device. Link only to the project repositories, published examples, and setup instructions, not to individual deployments.

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RELink | From a device to what it can do</title>
-<meta name="description" content="RELink connects device identifiers to current descriptions and capabilities. Try the Pico 2 W reference lab or preview signed L2 resolution.">
+<title>RELink | Find what a device can do</title>
+<meta name="description" content="Find current device descriptions and capabilities by device ID. Compare how RELink changes integration and learn how to run the Reference Lab yourself.">
 <link rel="canonical" href="https://ranmaru50.github.io/relink-site/en/">
 <link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/">
 <link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RELink | From a device to what it can do">
-<meta property="og:description" content="RELink connects device identifiers to current descriptions and capabilities. Try the Pico 2 W reference lab or preview signed L2 resolution.">
+<meta property="og:title" content="RELink | Find what a device can do">
+<meta property="og:description" content="Find current device descriptions and capabilities by device ID. Compare how RELink changes integration and learn how to run the Reference Lab yourself.">
 <meta property="og:url" content="https://ranmaru50.github.io/relink-site/en/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="RELink | From a device to what it can do">
-<meta name="twitter:description" content="RELink connects device identifiers to current descriptions and capabilities. Try the Pico 2 W reference lab or preview signed L2 resolution.">
+<meta name="twitter:title" content="RELink | Find what a device can do">
+<meta name="twitter:description" content="Find current device descriptions and capabilities by device ID. Compare how RELink changes integration and learn how to run the Reference Lab yourself.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -29,69 +29,37 @@
 </nav></div></header>
 <main id="main" tabindex="-1">
 <section id="what" class="wrap hero">
-<div class="hero-copy">
-<p class="eyebrow">REAL ENTITY LINK / PROJECT OVERVIEW</p>
-<h1>From a device to what it can do.</h1>
-<p class="lead">Start with a device’s QR code or ID. Find its current description, see what the device can do, and learn which API to call. RELink is the discovery layer between physical devices and applications.</p><div class="actions"><a class="button" href="#lab">Choose a demo <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a><a class="button alt" href="smart-home.html">Read the technical guide <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></div></div>
-<figure class="flow" id="how"><figcaption><span>THE REFERENCE LAB PATH</span><span>L1</span></figcaption>
-<ol>
-<li><span class="node-no">01</span><div><strong>Identify the device</strong><small>Anchor / UUID</small></div>
-</li>
-<li><span class="node-no">02</span><div><strong>Find its description</strong><small>Resolver L1 · HTTP 303</small></div>
-</li>
-<li><span class="node-no">03</span><div><strong>Discover its capabilities</strong><small>AR-XML · Web Runtime</small></div>
-</li>
-<li><span class="node-no">04</span><div><strong>Invoke only when needed</strong><small>Explicit application action</small></div>
-</li></ol>
-</figure>
-</section><aside class="strip"><div class="wrap">
-<p>L1: live device demo</p>
-<p>L2: read-only preview</p>
-<p>AR-XML: 0.1 Draft 5</p></div></aside>
-<section id="lab" class="section"><div class="wrap"><div class="section-head">
-<p class="index">01 / DEMOS</p>
-<h2>Start with a working demo</h2>
-<p>Try device discovery and signed resolution verification as two separate paths.</p></div><div class="cards">
-<article class="card">
-<p class="tag">Live device / L1</p>
-<h3>Read the Pico 2 W temperature</h3>
-<p>Follow a device ID to its description, then explicitly invoke a capability through the Web Runtime. The reading is the chip’s internal temperature, not room temperature.</p><a href="https://lab.lunasystem.work/">Open the live lab <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a>
-</article>
-<article class="card">
-<p class="tag draft">Preview / L2</p>
-<h3>Verify signed resolution</h3>
-<p>Use independently configured trust information to verify signed Resolver data. This demo does not load AR-XML or operate a device.</p><a href="https://lab.lunasystem.work/l2.html">Open the L2 preview <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a>
-</article></div></div>
-</section>
-<section id="projects" class="section"><div class="wrap"><div class="section-head">
-<p class="index">02 / STATUS</p>
-<h2>What’s available now</h2>
-<p>Released implementations and draft specifications are listed separately. A successful demo does not establish production authorization or full conformance.</p></div>
-<table class="map">
-<thead>
-<tr><th scope="col">Component</th><th scope="col">Published or demonstrated scope</th><th scope="col">Source</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Resolver L1</th><td>Core 0.1. Resolves a UUID to the current description URL, as used in the live lab.</td><td><a href="https://github.com/ranmaru50/relink-resolver">Code and specs <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></td></tr>
-<tr><th scope="row">Resolver L2</th><td>0.1 draft. The v0.1.0-alpha.1 release previews signed resolution.</td><td><a href="https://github.com/ranmaru50/relink-resolver/releases/tag/v0.1.0-alpha.1">Alpha release <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></td></tr>
-<tr><th scope="row">AR-XML / Runtime</th><td>AR-XML Core 0.1 Draft 5. Web Runtime v0.3.0 implements capability discovery and explicit invocation.</td><td><a href="https://github.com/ranmaru50/relink-web-runtime/releases/tag/v0.3.0">Runtime v0.3.0 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></td></tr>
-<tr><th scope="row">Reference Lab</th><td>v0.3.0. A live L1 / Draft 5 path and a separate L2 preview.</td><td><a href="https://github.com/ranmaru50/relink-reference-lab/releases/tag/v0.3.0">Lab v0.3.0 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></td></tr>
-<tr><th scope="row">Testbed</th><td>Independent test repository, with separate L1 and L2 draft catalogs.</td><td><a href="https://github.com/ranmaru50/relink-testbed">Test repository <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></td></tr>
-</tbody></table></div>
-</section>
-<section id="comparison" class="section"><div class="wrap"><span id="gap" class="alias" aria-hidden="true"></span><span id="who" class="alias" aria-hidden="true"></span><span id="vision" class="alias" aria-hidden="true"></span><div class="section-head">
-<p class="index">03 / BOUNDARIES</p>
-<h2>Where RELink fits</h2></div><div class="questions">
-<details><summary>Why not just use a URL?</summary>
-<p>A URL points to a location, and that location can change. RELink separates the device identifier from the current description URL and lets the application read both what a capability means and how to call it.</p>
-</details>
-<details><summary>Does RELink replace IoT protocols or Web APIs?</summary>
-<p>No. It provides a discovery entry point for the physical entity. Existing APIs and supported protocols still carry the actual traffic.</p>
-</details>
-<details><summary>Does a valid signature let me operate a device?</summary>
-<p>No. L2 verifies resolution data. Device identity, the validity of a description, and permission to invoke an API are separate questions.</p>
-</details></div></div>
-</section>
+<div class="hero-copy"><p class="eyebrow">REAL ENTITY LINK / PROJECT OVERVIEW</p><h1>Find what a device can do, starting with its ID.</h1><p class="lead">A device ID or QR code doesn’t tell an app where to read its temperature. RELink lets an app start with that ID, find the current device description, and learn what it can do and how to call it.</p>
+<div class="actions"><a href="#lab" class="button">See how to try it <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a><a href="#comparison" class="button alt">Compare before and after <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></div></div>
+<figure class="flow" id="how"><figcaption><span>FROM ID TO CAPABILITY</span><span>L1</span></figcaption><ol>
+<li><span class="node-no">01</span><div><strong>Identify the device</strong><small>An Anchor URL, for example on a QR label</small></div></li>
+<li><span class="node-no">02</span><div><strong>Find its current description</strong><small>The Resolver returns the description URL</small></div></li>
+<li><span class="node-no">03</span><div><strong>Discover its capabilities</strong><small>AR-XML describes temperature, LED control, and more</small></div></li>
+<li><span class="node-no">04</span><div><strong>Use only what you need</strong><small>The app explicitly calls the capability API</small></div></li>
+</ol></figure></section><section id="capabilities" class="section"><div class="wrap">
+<div class="section-head"><p class="index">01 / USE CASES</p><h2>What can you do with it?</h2></div>
+<div class="cards">
+<article class="card"><p class="tag">Read</p><h3>Read a sensor</h3><p>For example, start with a Pico 2 W ID, discover its temperature capability, and call it from your app. The reference implementation reads the chip’s internal temperature, not room temperature.</p></article>
+<article class="card"><p class="tag">Control</p><h3>Use a device capability</h3><p>The same Pico 2 W description also exposes LED control. Loading the description doesn’t change the LED; the app must explicitly call that capability.</p></article>
+</div>
+</div></section><section id="comparison" class="section"><div class="wrap"><span class="alias" id="gap" aria-hidden="true"></span><span class="alias" id="who" aria-hidden="true"></span><span class="alias" id="vision" aria-hidden="true"></span>
+<div class="section-head"><p class="index">02 / BEFORE & AFTER</p><h2>What changes when an endpoint moves?</h2></div>
+<div class="cards">
+<article class="card"><p class="tag">Without RELink</p><h3>Apps keep a direct address</h3><ol class="steps"><li>Configure the device API or endpoint in each app.</li><li>If the address is hard-coded, update those apps when the endpoint moves.</li></ol></article>
+<article class="card"><p class="tag">With RELink</p><h3>Apps keep the device ID</h3><ol class="steps"><li>Start from the same Anchor URL and retrieve the current device description.</li><li>Update the Resolver when the description moves; update AR-XML when the capability endpoint changes.</li></ol></article>
+</div><p class="note">A few devices with fixed endpoints may not need RELink. It becomes useful when multiple apps use devices whose endpoints can move. Keeping the same app working still depends on preserving the capability contract.</p>
+</div></section><section id="lab" class="section"><div class="wrap">
+<div class="section-head"><p class="index">03 / GET STARTED</p><h2>Try the Reference Lab</h2><p>The Reference Lab is a reference implementation you can run in your own environment. Its source, example description, and setup instructions are on GitHub.</p></div>
+<ol class="steps howto"><li>Read the Reference Lab architecture and its Pico 2 W AR-XML on GitHub.</li><li>To run it, follow the setup guide to install the Resolver and Lab in your own environment, then connect a Pico 2 W.</li><li>Enter your Anchor URL in the Lab, load the device, and select the temperature action.</li></ol><div class="actions"><a href="smart-home.html" class="button">Read the technical guide <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a><a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/public/arxml/pico2w.arxml" class="button alt">View the example description <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a><a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/integrated-setup.md" class="button alt">Open the setup guide <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></div>
+</div></section><section id="projects" class="section"><div class="wrap">
+<div class="section-head"><p class="index">04 / SOURCE & SPECS</p><h2>Where to find it</h2><p>Source and specifications live on GitHub. L2 is a draft for verifying signed resolution; it does not authenticate devices or grant permission to operate them.</p></div>
+<div class="cards">
+<article class="card"><p class="tag">GitHub</p><h3>Resolver</h3><p>Finds a description by device ID. L1 reference implementation and L2 0.1 draft alpha.</p><a href="https://github.com/ranmaru50/relink-resolver">Open project and docs <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></article>
+<article class="card"><p class="tag">GitHub</p><h3>AR-XML / Web Runtime</h3><p>Describes capabilities and loads them in the browser. AR-XML 0.1 Draft 5; Runtime v0.3.0.</p><a href="https://github.com/ranmaru50/relink-web-runtime">Open project and docs <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></article>
+<article class="card"><p class="tag">GitHub</p><h3>Reference Lab</h3><p>v0.3.0 reference setup joining a device, Resolver, and Web Runtime.</p><a href="https://github.com/ranmaru50/relink-reference-lab/releases/tag/v0.3.0">Open project and docs <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></article>
+<article class="card"><p class="tag">GitHub</p><h3>Testbed</h3><p>Independent implementation checks with separate L1 and L2 draft catalogs.</p><a href="https://github.com/ranmaru50/relink-testbed">Open project and docs <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></article>
+</div>
+</div></section>
 </main>
 <footer class="wrap footer-row">
 <p>Real Entity Link · Public specs and reference implementations</p><a href="https://github.com/ranmaru50/relink-site">Site source <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
