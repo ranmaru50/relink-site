@@ -37,13 +37,13 @@ Retrieval URL ≠ Canonical Entity Identity
 
 - `implemented`、`operational`、`in development`、`next`、`planned`、`future`を根拠に合わせて使い分ける。
 - Representative E2Eの成功を、完全な仕様準拠や全ケース検証済みと表現しない。
-- Reference Labは明示的なCapability executionを含むL1参照経路として説明する。L2 / Trust、production authorization、正確な室温測定、完全準拠の証明として扱わない。
+- Reference LabのL1実機経路と読み取り専用L2プレビューを区別する。実機の温度はチップの内部温度であり、室温ではない。L2プレビューは機器の認証・操作権限・完全準拠の証明ではない。
 - 根拠がない限り、`Full Conformance`、`Production Ready`、完全準拠などの表現を使用しない。
 - 将来アーキテクチャを現在の実装フローとして見せない。必要なら `Target Architecture` や `Planned` と明示する。
 
 ## Information architecture and navigation
 
-- `index.html` は「何をするか → URLだけでは足りない理由 → Reference Lab → 既存技術との関係 → 現在地 → 主要プロジェクト」の順で、初見の読者に全体像を示す。
+- `index.html` は「何をするか → 公開デモ → 現在使える範囲 → 責務の境界」の順で、初見の読者に全体像を示す。
 - 詳細な技術解説は専用ページへ分離する。
 - 新しい主要ページはグローバルナビゲーションから到達可能にする。
 - 主要Guideにはナビゲーションだけでなく、Hero CTAまたはトップページの目立つ案内カードを設ける。
@@ -55,7 +55,7 @@ Retrieval URL ≠ Canonical Entity Identity
 - 既存の依存なし静的HTML/CSS/JavaScript構成を維持する。明確な必要性なしにframeworkやbuild stepを追加しない。
 - 共通の色、文字、余白、layout、component styleは `styles.css` を再利用する。
 - ページ固有の図やlayoutは、例として `smart-home.css` のようなページ固有CSSへ置く。
-- 既存のブランドアイコン、status badge、レスポンシブbreakpoint、motion preferenceへの対応を維持する。
+- 既存のブランドアイコンを保持し、公開版とドラフトの識別、レスポンシブ表示、motion preferenceへの対応を維持する。
 - 新規ページには適切なtitle、description、canonical URL、OGP/Twitter metadata、faviconを設定する。
 - semantic HTMLを優先し、キーボードfocus、コントラスト、モバイル表示を損なわない。
 - unrelatedなファイルやユーザーの変更を上書きしない。
