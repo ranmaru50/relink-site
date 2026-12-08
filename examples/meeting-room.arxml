@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ar-entity xmlns="https://relink.dev/ns/arxml/core/0.1"
+           xmlns:http="https://relink.dev/ns/arxml/http/0.1"
+           version="0.1">
+  <interfaces>
+    <interface id="room-web">
+      <realization><http:api base="./" /></realization>
+    </interface>
+  </interfaces>
+  <capabilities>
+    <capability id="projector-status" type="https://example.org/contracts/projector/read-status/1">
+      <invocation>
+        <result>
+          <outputs><output name="state" type="string" /></outputs>
+          <representations><representation media-type="application/json" /></representations>
+        </result>
+      </invocation>
+      <interface-uses>
+        <interface-use ref="room-web">
+          <mapping><http:operation method="GET" path="projector-status.json" /></mapping>
+        </interface-use>
+      </interface-uses>
+    </capability>
+  </capabilities>
+</ar-entity>

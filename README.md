@@ -6,6 +6,14 @@ RELink（Real Entity Link）の公式紹介サイト。機器IDから現在の�
 - [日本語技術ガイド](https://ranmaru50.github.io/relink-site/smart-home.html) / [English guide](https://ranmaru50.github.io/relink-site/en/smart-home.html)
 - [Reference Lab（L1 / Pico 2 W）](https://github.com/ranmaru50/relink-reference-lab/tree/v0.3.0) / [自環境へのセットアップ](https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/integrated-setup.ja.md)
 
+## Guides and samples
+
+- Applications: [日本語](applications.html) / [English](en/applications.html), with a read-only meeting-room AR-XML and JSON fixture.
+- Service providers: [日本語](providers.html) / [English](en/providers.html), with an onboarding and change checklist.
+- AI engineers: [日本語](ai.html) / [English](en/ai.html), with a local Python example for missing targets, stale observations, and denied reads.
+
+The room, hotel, and logistics examples use illustrative data; they do not represent live deployments. The public site does not execute them or serve a live device API. See the [Reference Lab repository](https://github.com/ranmaru50/relink-reference-lab/tree/v0.3.0) for the Pico 2 W reference setup.
+
 ## Implementation status
 
 Resolver Core 0.1 L1 is used by the Pico 2 W reference implementation. Resolver L2 remains a 0.1 draft with an alpha implementation at v0.1.0-alpha.1. Web Runtime v0.3.0 implements AR-XML Core 0.1 Draft 5 and explicit capability invocation. Reference Lab v0.3.0 combines the L1/Draft 5 path with a separate L2 preview that does not load AR-XML or operate the device. The independent Testbed maintains separate coverage for L1 and the L2 draft. These implementations do not establish full conformance or production authorization.
@@ -18,7 +26,7 @@ No build step or dependency install is needed.
 python3 -m http.server 8080
 ```
 
-Open <http://localhost:8080/>. Check the overview and guide in both languages, preferably at desktop and mobile widths. The repository root of `main` is published via GitHub Pages. Check the Pages deployment and all four public URLs after merging.
+Open <http://localhost:8080/>. Check the overview, role guides, and technical guide in both languages, preferably at desktop and mobile widths. The repository root of `main` is published via GitHub Pages. Check the Pages deployment and the public overview and guide URLs after merging.
 
 ## Maintenance
 

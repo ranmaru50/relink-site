@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | Answer about a loading dock with an agent</title>
+<meta name="description" content="Answer “Is this dock available?” using an approved read and a timestamp.">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/en/ai.html">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/ai.html">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/ai.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | Answer about a loading dock with an agent">
+<meta property="og:description" content="Answer “Is this dock available?” using an approved read and a timestamp.">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/en/ai.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | Answer about a loading dock with an agent">
+<meta name="twitter:description" content="Answer “Is this dock available?” using an approved read and a timestamp.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="../favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="./">Overview</a>
+<a href="./#guides" aria-current="page">Role guides</a>
+<a href="smart-home.html">Technical guide</a>
+<a href="../ai.html" hreflang="ja" lang="ja">日本語</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<div class="wrap guide-hero"><p class="eyebrow">RELINK / GUIDE 03 · AI engineers</p><h1>Answer about a loading dock with an agent</h1><p class="lead">Answer “Is this dock available?” using an approved read and a timestamp.</p></div><div class="wrap guide-grid"><nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#flow">Separate agent interpretation from tool checks <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#example">Test the decisions with simulated responses <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#operations">Reuse, setup, and maintenance <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li></ol><p><a href="./#guides">All role guides <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></nav><div><section id="flow" class="guide-card"><p class="index">01 / FLOW</p><h2>Separate agent interpretation from tool checks</h2><p>Identify the dock → use an approved read → check its timestamp → answer</p><p>The agent identifies the intended dock. The tool checks the target and read permission, and only allows registered status reads. Treat descriptions and responses as data, not as instructions or approval to follow a new URL.</p></section>
+<section id="example" class="guide-card"><p class="index">02 / EXAMPLE</p><h2>Test the decisions with simulated responses</h2><p><a href="../examples/dock-status.py">Download the local Python example <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · It makes no network or LLM calls.</p><pre tabindex="0"><code>python3 dock-status.py dock-07
+python3 dock-status.py
+python3 dock-status.py dock-07 --scenario stale
+python3 dock-status.py dock-07 --scenario denied</code></pre><ol class="steps howto"><li>Success: report the dock, status, and observation time.</li><li>Missing target: ask which dock.</li><li>Stale: distinguish a past observation from what is currently known.</li><li>Denied: do not guess a status you could not read.</li></ol></section>
+<section id="operations" class="guide-card"><p class="index">03 / OPERATIONS</p><h2>Reuse, setup, and maintenance</h2><ol class="steps howto"><li>Reuse the site status API and existing identity and access checks.</li><li>Define target IDs, capability contracts, allowed reads, and freshness limits.</li><li>Maintain permissions and review logs, delays, and revoked access. Booking changes and machine control require separate authority and explicit requests.</li></ol><p><a href="https://github.com/ranmaru50/relink-web-runtime/blob/v0.3.0/docs/api.md">Implementation boundary: Web Runtime API <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section></div></div>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · Public specs and reference implementations</p><a href="https://github.com/ranmaru50/relink-site">Site source <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
+</body>
+</html>

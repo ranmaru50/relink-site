@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELink | Make existing hotel services discoverable</title>
+<meta name="description" content="Let guests find services by room without replacing the hotel’s existing intake systems.">
+<link rel="canonical" href="https://ranmaru50.github.io/relink-site/en/providers.html">
+<link rel="alternate" hreflang="ja" href="https://ranmaru50.github.io/relink-site/providers.html">
+<link rel="alternate" hreflang="en" href="https://ranmaru50.github.io/relink-site/en/providers.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RELink | Make existing hotel services discoverable">
+<meta property="og:description" content="Let guests find services by room without replacing the hotel’s existing intake systems.">
+<meta property="og:url" content="https://ranmaru50.github.io/relink-site/en/providers.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RELink | Make existing hotel services discoverable">
+<meta name="twitter:description" content="Let guests find services by room without replacing the hotel’s existing intake systems.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><img src="../favicon.svg" width="32" height="32" alt="">RELink</a>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="./">Overview</a>
+<a href="./#guides" aria-current="page">Role guides</a>
+<a href="smart-home.html">Technical guide</a>
+<a href="../providers.html" hreflang="ja" lang="ja">日本語</a>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<div class="wrap guide-hero"><p class="eyebrow">RELINK / GUIDE 02 · Service providers</p><h1>Make existing hotel services discoverable</h1><p class="lead">Let guests find services by room without replacing the hotel’s existing intake systems.</p></div><div class="wrap guide-grid"><nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#flow">Example: housekeeping <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#checklist">Checklist for a one-room trial <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li><li><a href="#operations">Reuse, setup, and maintenance <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10 M4 9l4 4 4-4"/></svg></a></li></ol><p><a href="./#guides">All role guides <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></nav><div><section id="flow" class="guide-card"><p class="index">01 / FLOW</p><h2>Example: housekeeping</h2><p>Room ID → service description → existing intake → hotel acceptance decision</p><p>Room signage can lead to housekeeping or equipment-loan intake. Do not put guest details or reservation numbers in public descriptions. Keep identity checks, service hours, and acceptance in the existing system. This is a design example, not a hotel product demo.</p></section>
+<section id="checklist" class="guide-card"><p class="index">02 / CHECKLIST</p><h2>Checklist for a one-room trial</h2><ol class="steps howto"><li>Choose one room and one service. Assign the room ID, target workflow, and operator.</li><li>Test access and authentication. Knowing a room identifier must not by itself authorize a request.</li><li>Publish the description. Register it with the Resolver if its location needs to change independently.</li><li>If the intake changes, update the description. If the description moves, update the Resolver record. Check discovery and access afterwards; retain a rollback path.</li></ol></section>
+<section id="operations" class="guide-card"><p class="index">03 / OPERATIONS</p><h2>Reuse, setup, and maintenance</h2><ol class="steps howto"><li>Reuse existing intake, identity checks, and business rules.</li><li>Design identifiers and service descriptions. Verify links and permissions across services.</li><li>Maintain intake targets, descriptions, registrations, and access. L2 signed resolution is a draft and does not authorize a guest request.</li></ol><p><a href="https://github.com/ranmaru50/relink-resolver/blob/main/docs/specs/resolver-core-0.1.md">Resolver L1 specification <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a> · <a href="https://github.com/ranmaru50/relink-reference-lab/blob/v0.3.0/docs/integrated-setup.md">Set up a reference environment <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></p></section></div></div>
+</main>
+<footer class="wrap footer-row">
+<p>Real Entity Link · Public specs and reference implementations</p><a href="https://github.com/ranmaru50/relink-site">Site source <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4 M5 4h7v7"/></svg></a></footer>
+</body>
+</html>
